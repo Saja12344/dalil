@@ -35,3 +35,7 @@ __pycache__/
 # Local tooling
 .env
 .env.*
+
+# Local working folders (not source)
+Claude outputs/
+marketing-ops/

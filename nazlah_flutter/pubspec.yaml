@@ -1,0 +1,50 @@
+name: nazlah
+description: دليل — Riyadh Metro last-mile guide.
+publish_to: "none"
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+  geolocator: ^13.0.2
+  shared_preferences: ^2.5.3
+  url_launcher: ^6.3.1
+  webview_flutter: ^4.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.1
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/metro_catalog.json
+    - assets/data/places.json
+    - assets/map/map.html
+    - assets/brand/
+    - assets/icons/
+  fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  image_path: assets/brand/app-icon.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "#0E0E0E"
+  adaptive_icon_foreground: assets/brand/app-icon-foreground.png

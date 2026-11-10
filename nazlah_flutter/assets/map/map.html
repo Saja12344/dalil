@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"/>
+<style>
+  html,body,#map{height:100%;margin:0;background:#141414}
+  .maplibregl-ctrl-attrib{background:transparent!important;color:#8F8A82;font-size:9px;max-width:60%}
+  .maplibregl-ctrl-attrib a{color:inherit}
+  .maplibregl-ctrl-logo{display:none}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+/* Dalil night map: OpenFreeMap vectors, hand-tuned dark palette, metro on top. */
+var C = {bg:'#141414', residential:'#191919', building:'#1E1E1E', park:'#1A261D', water:'#16252A',
+         roadMinor:'#242424', roadMajor:'#333333', text:'#8F8A82', marker:'#0E0E0E', ink:'#F2EEE6', user:'#F2EEE6'};
+var map, data, focusLine = null, ready = false, pending = null;
+
+try { maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js', true); } catch (e) {}
+
+function post(o){ try { Dalil.postMessage(JSON.stringify(o)); } catch (e) {} }
+function zw(s){ return ['interpolate',['exponential',1.2],['zoom']].concat(s); }
+function nameField(ar){ return ar ? ['coalesce',['get','name:ar'],['get','name']] : ['coalesce',['get','name:en'],['get','name_en'],['get','name']]; }
+
+function style(ar){
+  var major=['motorway','trunk','primary','secondary'], minor=['tertiary','minor','service'];
+  return {version:8, glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources:{osm:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},
+    layers:[
+      {id:'bg',type:'background',paint:{'background-color':C.bg}},
+      {id:'res',type:'fill',source:'osm','source-layer':'landuse',filter:['==',['get','class'],'residential'],paint:{'fill-color':C.residential}},
+      {id:'park',type:'fill',source:'osm','source-layer':'park',paint:{'fill-color':C.park}},
+      {id:'grass',type:'fill',source:'osm','source-layer':'landcover',filter:['in',['get','class'],['literal',['grass','wood']]],paint:{'fill-color':C.park}},
+      {id:'water',type:'fill',source:'osm','source-layer':'water',paint:{'fill-color':C.water}},
+      {id:'build',type:'fill',source:'osm','source-layer':'building',minzoom:14,paint:{'fill-color':C.building}},
+      {id:'road-minor',type:'line',source:'osm','source-layer':'transportation',filter:['in',['get','class'],['literal',minor]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.roadMinor,'line-width':zw([12,0.6,16,4,20,10])}},
+      {id:'road-major',type:'line',source:'osm','source-layer':'transportation',filter:['in',['get','class'],['literal',major]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.roadMajor,'line-width':zw([8,0.6,14,4,20,14])}},
+      {id:'road-label',type:'symbol',source:'osm','source-layer':'transportation_name',minzoom:14,layout:{'symbol-placement':'line','text-field':nameField(ar),'text-font':['Noto Sans Regular'],'text-size':11},paint:{'text-color':C.text,'text-halo-color':C.bg,'text-halo-width':1.2}},
+      {id:'place-label',type:'symbol',source:'osm','source-layer':'place',minzoom:11,layout:{'text-field':nameField(ar),'text-font':['Noto Sans Regular'],'text-size':12,'text-max-width':8},paint:{'text-color':C.text,'text-halo-color':C.bg,'text-halo-width':1.2}}
+    ]};
+}
+
+function lineFC(){
+  return {type:'FeatureCollection',features:data.lines.map(function(l){
+    return {type:'Feature',properties:{id:l.id,color:l.color},geometry:{type:'LineString',coordinates:l.path}};
+  })};
+}
+function stationFC(){
+  return {type:'FeatureCollection',features:data.stations.map(function(s){
+    return {type:'Feature',properties:{id:s.id,name:s.name,color:s.color,swap:s.swap,lines:s.lines.join(',')},geometry:{type:'Point',coordinates:[s.lng,s.lat]}};
+  })};
+}
+
+function applyFocus(){
+  if(!ready) return;
+  var on = focusLine;
+  map.setPaintProperty('metro','line-opacity', on ? ['case',['==',['get','id'],on],1,0.18] : 1);
+  map.setPaintProperty('stations','circle-opacity', on ? ['case',['in',on,['get','lines']],1,0.25] : 1);
+  map.setPaintProperty('stations','circle-stroke-opacity', on ? ['case',['in',on,['get','lines']],1,0.25] : 1);
+}
+
+function build(){
+  map.addSource('metro',{type:'geojson',data:lineFC()});
+  map.addLayer({id:'metro-case',type:'line',source:'metro',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.bg,'line-width':zw([9,5,14,11])}});
+  map.addLayer({id:'metro',type:'line',source:'metro',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-width':zw([9,3,14,7])}});
+  map.addSource('stations',{type:'geojson',data:stationFC()});
+  map.addLayer({id:'stations',type:'circle',source:'stations',paint:{
+    'circle-radius':['case',['get','swap'],zw([9,5,14,9]),zw([9,3.5,14,7])],
+    'circle-color':C.marker,
+    'circle-stroke-width':['case',['get','swap'],3,2.5],
+    'circle-stroke-color':['case',['get','swap'],C.ink,['get','color']]
+  }});
+  map.addLayer({id:'station-label',type:'symbol',source:'stations',minzoom:12.5,layout:{
+    'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':12,'text-offset':[0,1.3],'text-anchor':'top','text-max-width':7
+  },paint:{'text-color':C.ink,'text-halo-color':C.bg,'text-halo-width':1.5}});
+  map.addSource('user',{type:'geojson',data:userFC()});
+  map.addLayer({id:'user-halo',type:'circle',source:'user',paint:{'circle-radius':14,'circle-color':C.user,'circle-opacity':0.16}});
+  map.addLayer({id:'user',type:'circle',source:'user',paint:{'circle-radius':6,'circle-color':C.user,'circle-stroke-width':2.5,'circle-stroke-color':C.bg}});
+
+  map.on('click','stations',function(e){ var f=e.features&&e.features[0]; if(f) post({t:'station',id:f.properties.id}); });
+  map.on('mouseenter','stations',function(){ map.getCanvas().style.cursor='pointer'; });
+  map.on('moveend',function(){ if(data.pick){ var c=map.getCenter(); post({t:'center',lat:c.lat,lng:c.lng}); } });
+  ready = true;
+  applyFocus();
+  if(data.pick){ var c=map.getCenter(); post({t:'center',lat:c.lat,lng:c.lng}); }
+}
+
+function userFC(){
+  return data.user ? {type:'Feature',properties:{},geometry:{type:'Point',coordinates:[data.user.lng,data.user.lat]}} : {type:'FeatureCollection',features:[]};
+}
+
+/* ---- API called from Flutter ---- */
+window.dalil = {
+  init: function(payload){
+    data = payload;
+    if(!window.maplibregl){ return; }
+    map = new maplibregl.Map({container:'map', style:style(data.ar), center:[data.center.lng,data.center.lat],
+      zoom:data.zoom||13, attributionControl:{compact:true}, pitchWithRotate:false, dragRotate:false});
+    map.touchZoomRotate.disableRotation();
+    map.on('load', build);
+  },
+  focusLine: function(id){ focusLine = id; applyFocus(); },
+  flyTo: function(lat,lng,zoom){ if(map) map.easeTo({center:[lng,lat],zoom:zoom||Math.max(map.getZoom(),14),duration:500}); },
+  setUser: function(lat,lng){ data.user={lat:lat,lng:lng}; if(ready) map.getSource('user').setData(userFC()); }
+};
+post({t:'ready'});
+</script>
+</body>
+</html>
