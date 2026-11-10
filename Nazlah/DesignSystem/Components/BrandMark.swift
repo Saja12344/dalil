@@ -1,16 +1,18 @@
 import SwiftUI
 
-/// The Dalil D-arrow: straight parallel edges, one slant, one clean curve
-/// (from the "شعار دليلك" artboard). Flat, no outline, inside the app.
+/// Flat horizontal D-arrow from dalil-mark.svg. The cutout is an even-odd hole.
+/// The D always points the same way. Language can flip the layout, never the mark.
 struct BrandMark: View {
     var size: CGFloat = 28
-    var color: Color = AppColors.accent
+    var color: Color = Color(hex: "FF591F")
     var green: Bool = false
 
     var body: some View {
         DalilLogoShape()
-            .fill(green ? AppColors.mint : color)
+            .fill(green ? AppColors.mint : color, style: FillStyle(eoFill: true))
             .frame(width: size, height: size)
+            .environment(\.layoutDirection, .leftToRight)
+            .flipsForRightToLeftLayoutDirection(false)
             .accessibilityHidden(true)
     }
 }
@@ -18,10 +20,9 @@ struct BrandMark: View {
 struct DalilLogoShape: Shape {
     func path(in rect: CGRect) -> Path {
         let mark = SVGPathParser.path(
-            "M58 36 H106 C148 36 174 66 174 100 C174 134 148 164 106 164 H26 L39 112 H96 V134 L138 100 L96 66 V88 H45 Z"
+            "M26 6H62L94 38V62L62 94H6Z M17.6 43H50V22L78 50L50 78V57H14.4Z"
         )
-        // The artboard's 200×200 box; the mark spans x 26…174, y 36…164.
-        let box = CGRect(x: 26, y: 36, width: 148, height: 128)
+        let box = CGRect(x: 0, y: 0, width: 100, height: 100)
         let scale = min(rect.width / box.width, rect.height / box.height)
         let dx = rect.midX - box.midX * scale
         let dy = rect.midY - box.midY * scale

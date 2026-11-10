@@ -159,10 +159,7 @@ struct AccountView: View {
             BrandMark(size: 52)
         }
         .padding(.vertical, AppSpacing.item)
-        .listRowBackground(
-            AppColors.night
-                .overlay(alignment: .bottom) { AppColors.accent.frame(height: 4) }
-        )
+        .listRowBackground(AppColors.night)
     }
 
     private var initials: String? {

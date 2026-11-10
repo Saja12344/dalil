@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct RootView: View {
     @EnvironmentObject private var settings: AppSettings
@@ -20,11 +21,39 @@ struct RootView: View {
             }
         }
         .background(AppColors.warmBackground)
+        .environment(\.locale, settings.locale)
+        .environment(\.layoutDirection, settings.layoutDirection)
+        .preferredColorScheme(settings.colorScheme)
+        .animation(nil, value: settings.languageRaw)
+        .animation(nil, value: settings.appearanceRaw)
         .onAppear {
             if ProcessInfo.processInfo.arguments.contains("-uitesting") {
                 settings.hasCompletedOnboarding = true
                 showSplash = false
             }
+            applyChrome()
+        }
+        .onChange(of: settings.languageRaw) { _, _ in applyChrome() }
+        .onChange(of: settings.appearanceRaw) { _, _ in applyChrome() }
+    }
+
+    /// Theme is applied on the window so light and dark update immediately.
+    /// Direction is NOT forced here. `UIView.appearance().semanticContentAttribute`
+    /// mirrors the glyphs instead of reflowing the layout. SwiftUI's
+    /// `layoutDirection` and `locale` on this view are the single source of truth.
+    private func applyChrome() {
+        let style: UIUserInterfaceStyle = switch settings.appearance {
+        case .system: .unspecified
+        case .light: .light
+        case .dark: .dark
+        }
+        UIView.appearance().semanticContentAttribute = .unspecified
+        let windows = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+        for window in windows {
+            window.semanticContentAttribute = .unspecified
+            window.overrideUserInterfaceStyle = style
         }
     }
 }

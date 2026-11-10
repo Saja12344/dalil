@@ -316,45 +316,46 @@ struct CategoryChip: View {
             DalilIcon(glyph: category.dalilGlyph, size: 22, tint: AppColors.category(category), shadow: false)
             Text(title)
                 .appText(.subhead)
-                .foregroundStyle(isSelected ? AppColors.cream : AppColors.primaryText)
+                .foregroundStyle(isSelected ? AppColors.onCategory(category) : AppColors.primaryText)
                 .lineLimit(1)
         }
         .padding(.horizontal, AppSpacing.item)
         .frame(height: AppSize.categoryChip)
-        .background(isSelected ? AppColors.navy : AppColors.categoryTint(category))
+        .background(isSelected ? AppColors.category(category) : AppColors.cardSurface)
         .clipShape(Capsule())
+        .overlay(Capsule().stroke(AppColors.category(category), lineWidth: isSelected ? 0 : 1.5))
     }
 }
 
 struct CategoryTile: View {
     var browse: BrowseCategory
     var language: AppLanguage
+    var isSelected: Bool = false
 
     var body: some View {
+        let category = browse.placeCategory
         VStack(spacing: AppSpacing.chip) {
             DalilIcon(
-                glyph: browse.placeCategory.dalilGlyph,
+                glyph: category.dalilGlyph,
                 size: 44,
-                tint: AppColors.category(browse.placeCategory)
+                tint: AppColors.category(category)
             )
             Text(DalilCopy.t(browse.copyKey, language))
                 .appText(.subhead)
-                .foregroundStyle(AppColors.primaryText)
+                .foregroundStyle(isSelected ? AppColors.onCategory(category) : AppColors.primaryText)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
         .frame(height: AppSize.thumb + AppSpacing.xl)
-        .background(AppColors.cardSurface)
-        .overlay(alignment: .bottom) {
-            AppColors.category(browse.placeCategory).frame(height: 4)
-        }
+        .background(isSelected ? AppColors.category(category) : AppColors.cardSurface)
         .clipShape(RoundedRectangle(cornerRadius: AppRadius.card, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: AppRadius.card, style: .continuous)
-                .stroke(AppColors.border, lineWidth: 1)
+                .stroke(isSelected ? AppColors.category(category) : AppColors.border, lineWidth: 1)
         )
         .accessibilityElement(children: .combine)
         .accessibilityLabel(DalilCopy.t(browse.copyKey, language))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

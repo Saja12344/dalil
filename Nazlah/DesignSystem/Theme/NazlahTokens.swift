@@ -145,6 +145,14 @@ enum AppColors {
         }
     }
 
+    /// Text that stays readable on a solid category fill.
+    static func onCategory(_ category: PlaceCategory) -> Color {
+        switch category {
+        case .restaurant, .dessert, .gym: return Color(hex: "111111")
+        default: return .white
+        }
+    }
+
     static func categoryInk(_ category: PlaceCategory) -> Color {
         switch category {
         case .cafe, .cowork: return pinkInk

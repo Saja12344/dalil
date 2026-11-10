@@ -38,18 +38,6 @@ struct NazlahApp: App {
                 .environmentObject(environment.settings)
                 .environmentObject(environment.router)
                 .environmentObject(session)
-                .environment(\.locale, environment.settings.locale)
-                .environment(\.layoutDirection, environment.settings.layoutDirection)
-                .preferredColorScheme(environment.settings.colorScheme)
-                .id(environment.settings.languageRaw)
-                .onAppear { applySemantics(environment.settings.language) }
-                .onChange(of: environment.settings.languageRaw) { _, _ in
-                    applySemantics(environment.settings.language)
-                }
         }
-    }
-
-    private func applySemantics(_ language: AppLanguage) {
-        UIView.appearance().semanticContentAttribute = language == .arabic ? .forceRightToLeft : .forceLeftToRight
     }
 }

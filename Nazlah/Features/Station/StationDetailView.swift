@@ -18,15 +18,22 @@ struct StationDetailView: View {
             if let catalog = session.catalog, let station = catalog.station(id: stationId) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: AppSpacing.section) {
-                        HStack(spacing: AppSpacing.chip) {
-                            ForEach(catalog.lines(for: station)) { line in
-                                LineBadge(line: line.lineColor, style: .pill, language: lang)
+                        VStack(alignment: .leading, spacing: AppSpacing.tight) {
+                            HStack(spacing: AppSpacing.chip) {
+                                ForEach(catalog.lines(for: station)) { line in
+                                    LineBadge(line: line.lineColor, style: .number, language: lang)
+                                }
                             }
+                            Text(station.localizedName(language: lang))
+                                .font(AppTypography.extraBold(32))
+                                .foregroundStyle(AppColors.primaryText)
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .lineLimit(2)
                         }
                         Picker("", selection: $segment) {
                             Text(t("station.seg.departures")).tag(0)
-                            Text(t("station.seg.exits")).tag(1)
-                            Text(t("station.seg.nearby")).tag(2)
+                            Text(t("station.seg.nearby")).tag(1)
                         }
                         .pickerStyle(.segmented)
                         .accessibilityLabel(t("station.seg.departures"))
@@ -37,7 +44,7 @@ struct StationDetailView: View {
                 }
                 .background(AppColors.warmBackground.ignoresSafeArea())
                 .navigationTitle(station.localizedName(language: lang))
-                .navigationBarTitleDisplayMode(.large)
+                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { toggleFavorite(station) } label: {
@@ -64,8 +71,6 @@ struct StationDetailView: View {
     private func content(_ station: MetroStation, catalog: MetroCatalog) -> some View {
         switch segment {
         case 1:
-            exitsList(station, catalog: catalog)
-        case 2:
             nearbyBlock(station)
         default:
             departuresList(station, catalog: catalog)
@@ -89,63 +94,20 @@ struct StationDetailView: View {
         }
     }
 
-    private func exitsList(_ station: MetroStation, catalog: MetroCatalog) -> some View {
-        let exits = catalog.exits(for: station.id)
-        return VStack(alignment: .leading, spacing: AppSpacing.item) {
-            if exits.isEmpty {
-                Text(t("station.exits.empty"))
-                    .appText(.body)
-                    .foregroundStyle(AppColors.secondaryText)
-                    .padding(AppSpacing.item)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(AppColors.cardSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: AppRadius.card, style: .continuous))
-            } else {
-                ForEach(exits) { exit in
-                    HStack(alignment: .top, spacing: AppSpacing.item) {
-                        Text(exit.exitNumber)
-                            .appLiveNumber(.headline)
-                            .foregroundStyle(AppColors.cream)
-                            .frame(width: AppSpacing.xl, height: AppSpacing.xl)
-                            .background(AppColors.navy)
-                            .clipShape(Circle())
-                            .accessibilityLabel(DalilCopy.exitLabel(exit.exitNumber, lang))
-                        VStack(alignment: .leading, spacing: AppSpacing.xxs) {
-                            Text(exit.localizedName(language: lang))
-                                .appText(.headline)
-                                .foregroundStyle(AppColors.primaryText)
-                                .lineLimit(2)
-                            Text(exitNote(exit))
-                                .appText(.subhead)
-                                .foregroundStyle(AppColors.secondaryText)
-                                .lineLimit(3)
-                        }
-                    }
-                    .padding(AppSpacing.item)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(AppColors.cardSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: AppRadius.card, style: .continuous))
-                }
-            }
-        }
-    }
-
     private func nearbyBlock(_ station: MetroStation) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.item) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: AppSpacing.tight) {
-                    ForEach(BrowseCategory.allCases) { browse in
-                        Button {
-                            category = category == browse.placeCategory ? nil : browse.placeCategory
-                        } label: {
-                            CategoryChip(
-                                browse: browse,
-                                language: lang,
-                                isSelected: category == browse.placeCategory
-                            )
-                        }
-                        .buttonStyle(.plain)
+            HStack(spacing: AppSpacing.tight) {
+                ForEach(BrowseCategory.homeTiles) { browse in
+                    Button {
+                        category = category == browse.placeCategory ? nil : browse.placeCategory
+                    } label: {
+                        CategoryTile(
+                            browse: browse,
+                            language: lang,
+                            isSelected: category == browse.placeCategory
+                        )
                     }
+                    .buttonStyle(.plain)
                 }
             }
             let items = uniquePlaces(stationPlaces(station).filter(matchesCategory))
@@ -180,16 +142,27 @@ struct StationDetailView: View {
 
     private func matchesCategory(_ item: RankedPlace) -> Bool {
         guard let category else { return true }
-        if category == .park { return item.place.category == .park || item.place.category == .viewpoint }
-        return item.place.category == category
+        switch category {
+        case .park, .viewpoint:
+            return item.place.category == .park || item.place.category == .viewpoint
+        case .cafe, .cowork:
+            return item.place.category == .cafe || item.place.category == .cowork
+        case .restaurant, .dessert:
+            return item.place.category == .restaurant || item.place.category == .dessert
+        case .family:
+            return isTourism(item.place)
+        default:
+            return item.place.category == category
+        }
     }
 
-    private func exitNote(_ exit: StationExit) -> String {
-        let landmark = lang == .arabic ? exit.nearbyLandmarkAr : exit.nearbyLandmarkEn
-        let street = lang == .arabic ? exit.directionAr : exit.directionEn
-        if !landmark.isEmpty { return landmark }
-        if !street.isEmpty { return street }
-        return t("walk.exit.followSign")
+    private func isTourism(_ place: Place) -> Bool {
+        if place.category == .viewpoint { return true }
+        let food: Set<PlaceCategory> = [.restaurant, .dessert, .cafe, .cowork, .gym, .pharmacy]
+        if food.contains(place.category) { return false }
+        let blob = (place.nameAr + " " + place.nameEn).lowercased()
+        let keys = ["متحف", "museum", "قصر", "palace", "برج", "tower", "سياح", "attraction", "heritage", "تراث"]
+        return keys.contains { blob.contains($0) }
     }
 
     private func toggleFavorite(_ station: MetroStation) {

@@ -182,7 +182,7 @@ struct FavoritesView: View {
                             }
                             .buttonStyle(.plain)
                             Button { save(item.place.id) } label: {
-                                DalilIcon(glyph: .saved, size: 28, shadow: false)
+                                DalilIcon(glyph: .bookmark, size: 28, shadow: false)
                                     .frame(width: AppSize.touch, height: AppSize.touch)
                             }
                             .buttonStyle(.plain)
@@ -240,14 +240,11 @@ struct FavoritesView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            DalilIcon(glyph: .saved, size: 56, shadow: false)
+            DalilIcon(glyph: .bookmark, size: 56, shadow: false)
                 .environment(\.colorScheme, .dark)
         }
         .padding(AppSpacing.screen)
         .background(AppColors.night)
-        .overlay(alignment: .bottom) {
-            AppColors.accent.frame(height: 4)
-        }
         .clipShape(RoundedRectangle(cornerRadius: AppRadius.card, style: .continuous))
     }
 

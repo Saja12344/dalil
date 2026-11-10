@@ -39,7 +39,7 @@ struct PlaceCard: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(DalilCopy.t("place.save", language))
             }
-            Image(systemName: "chevron.left")
+            Image(systemName: "chevron.forward")
                 .font(.system(size: AppTextStyle.caption.size, weight: .semibold))
                 .foregroundStyle(AppColors.secondaryText)
                 .accessibilityHidden(true)

@@ -187,7 +187,55 @@ enum GoogleMetroMapHTML {
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script>
     let map, bootPayload;
-    function boot(payload){bootPayload=payload;if(window.maplibregl)draw(payload);}
+    function themeColors(p){
+      var c=pal(p);
+      c.darkCasing=p.dark?'#1C1C1C':'#D8D2C8';
+      return c;
+    }
+    function paintTheme(c){
+      var set=function(id,prop,value){ if(map.getLayer(id)) map.setPaintProperty(id,prop,value); };
+      set('bg','background-color',c.bg);
+      set('res','fill-color',c.residential);
+      set('park-fill','fill-color',c.park);
+      set('grass','fill-color',c.park);
+      set('water-fill','fill-color',c.water);
+      set('water-line','line-color',c.water);
+      set('build','fill-color',c.residential);
+      set('road-minor-case','line-color',c.darkCasing);
+      set('road-minor','line-color',c.roadMinor);
+      set('road-major-case','line-color',c.roadMinor);
+      set('road-major','line-color',c.roadMajor);
+      set('road-label','text-color',c.text);
+      set('road-label','text-halo-color',c.bg);
+      set('place-label','text-color',c.text);
+      set('place-label','text-halo-color',c.bg);
+      set('walk-case','line-color',c.bg);
+      set('walk-line','line-color',c.walk);
+      set('stations','circle-color',c.markerFill||'#FFFFFF');
+      set('stations','circle-stroke-color',['case',['get','swap'],c.navy||'#111111',['get','color']]);
+      set('places','circle-stroke-color',c.markerFill||c.bg);
+      set('user','circle-stroke-color',c.markerFill||'#FFFFFF');
+      var node=document.getElementById('map');
+      if(node) node.style.background=c.bg;
+    }
+    function apply(p){
+      var c=themeColors(p);
+      document.documentElement.classList.toggle('dark', !!p.dark);
+      paintTheme(c);
+      var metro=map.getSource('metro'); if(metro) metro.setData(fcLine(p.lines,'path'));
+      var stations=map.getSource('stations'); if(stations) stations.setData(fcPoints(p.stations));
+      var places=map.getSource('places');
+      if(places) places.setData(fcPoints((p.places||[]).map(function(x){return {id:x.id,pos:x.pos,color:x.color||c.walk,big:false,swap:false};})));
+      if(p.user && map.getSource('user')){
+        map.getSource('user').setData({type:'Feature',geometry:{type:'Point',coordinates:[p.user.lng,p.user.lat]}});
+      }
+    }
+    function boot(payload){
+      bootPayload=payload;
+      if(!window.maplibregl) return;
+      if(!map){ draw(payload); return; }
+      if(map.isStyleLoaded() && map.getSource('metro')) apply(payload);
+    }
     if(window.maplibregl&&maplibregl.setRTLTextPlugin){
       try{maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js',false);}catch(e){}
     }
@@ -269,10 +317,8 @@ enum GoogleMetroMapHTML {
       });
     }
     function draw(p){
-      if(map){map.remove();map=null;}
       document.documentElement.classList.toggle('dark', !!p.dark);
-      var c=pal(p);
-      c.darkCasing=p.dark?'#1C1C1C':'#D8D2C8';
+      var c=themeColors(p);
       map=new maplibregl.Map({
         container:'map',
         style:styleFor(c),
@@ -282,7 +328,10 @@ enum GoogleMetroMapHTML {
         interactive:p.interactive!==false,
         fadeDuration:0
       });
-      map.on('load',function(){addOverlays(p,c);});
+      map.on('load',function(){
+        var latest=bootPayload||p;
+        addOverlays(latest, themeColors(latest));
+      });
     }
     function post(channel,id){if(window.webkit&&window.webkit.messageHandlers.nazlah)window.webkit.messageHandlers.nazlah.postMessage({channel:channel,id:id});}
     window.boot=boot;
@@ -435,7 +484,6 @@ struct MetroMapView: View {
     @State private var selectedLineId: String?
     @State private var selectedStationId: String?
     @State private var selectedCategory: PlaceCategory?
-    @State private var sheetExpanded = false
     @State private var followUser = false
     @State private var camera: MapCameraPosition = .region(MetroGeographicLayout.networkRegion)
 
@@ -509,7 +557,6 @@ struct MetroMapView: View {
         .onChange(of: session.activeTrip) { _, trip in
             if trip != nil {
                 followUser = true
-                sheetExpanded = true
             }
         }
     }
@@ -583,40 +630,40 @@ struct MetroMapView: View {
                 let meters = Int(session.anchor.distanceMeters(to: station.coordinate).rounded())
                 let walk = max(1, Int((Double(meters) / 80).rounded()))
                 let isNearest = station.id == session.nearestStation?.id
+                HStack(spacing: AppSpacing.chip) {
+                    ForEach(catalog.lines(for: station)) { line in
+                        LineBadge(line: line.lineColor, style: .number, language: lang)
+                    }
+                }
                 Button {
-                    sheetExpanded.toggle()
+                    router.open(.station(station.id))
                 } label: {
                     VStack(alignment: .leading, spacing: AppSpacing.xxs) {
-                        Text(isNearest
-                             ? "\(t("map.nearest")): \(station.localizedName(language: lang)) · \(DalilCopy.walkAndDistance(minutes: walk, meters: meters, lang))"
-                             : "\(station.localizedName(language: lang)) · \(DalilCopy.walkAndDistance(minutes: walk, meters: meters, lang))")
-                            .appText(.headline)
+                        Text(station.localizedName(language: lang))
+                            .appText(.title)
                             .foregroundStyle(AppColors.primaryText)
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
-                        HStack(spacing: AppSpacing.chip) {
-                            ForEach(catalog.lines(for: station)) { line in
-                                LineBadge(line: line.lineColor, style: .number, language: lang)
-                            }
-                        }
+                        Text(isNearest
+                             ? "\(t("map.nearest")) · \(DalilCopy.walkAndDistance(minutes: walk, meters: meters, lang))"
+                             : DalilCopy.walkAndDistance(minutes: walk, meters: meters, lang))
+                            .appText(.subhead)
+                            .foregroundStyle(AppColors.secondaryText)
+                            .lineLimit(1)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.plain)
+                .accessibilityHint(t("home.details"))
                 if let row = MetroDepartureClock.rows(station: station, catalog: catalog, language: lang).first {
                     DepartureRow(direction: row.direction, minutes: row.minutes, language: lang)
                 }
-                if sheetExpanded {
-                    Button(t("home.details")) { router.open(.station(station.id)) }
-                        .appText(.headline)
-                        .foregroundStyle(AppColors.primaryText)
-                    if session.usedUserLocation {
-                        Button(t("saved.saveTitle")) {
-                            router.pendingSaveCoordinate = session.anchor
-                        }
-                        .appText(.headline)
-                        .foregroundStyle(AppColors.primaryText)
+                if session.usedUserLocation {
+                    Button(t("saved.saveTitle")) {
+                        router.pendingSaveCoordinate = session.anchor
                     }
+                    .appText(.headline)
+                    .foregroundStyle(AppColors.primaryText)
                 }
             }
         }
@@ -652,7 +699,6 @@ struct MetroMapView: View {
                     userCoordinate: (session.usedUserLocation || session.activeTrip != nil) ? session.anchor : nil,
                     onSelect: { station in
                         selectedStationId = station.id
-                        sheetExpanded = true
                         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                     },
                     onPlace: { router.open(.place($0)) },
@@ -689,7 +735,6 @@ struct MetroMapView: View {
         followUser = true
         selectedLineId = nil
         selectedStationId = session.nearestStation?.id
-        sheetExpanded = true
         router.isPickingMapLocation = false
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         switch router.mapPickIntent {
@@ -740,7 +785,6 @@ struct MetroMapView: View {
         guard router.shouldFocusAnchor || session.usedUserLocation || session.activeTrip != nil else { return }
         followUser = true
         selectedStationId = session.nearestStation?.id
-        sheetExpanded = true
         router.shouldFocusAnchor = false
     }
 
@@ -749,7 +793,6 @@ struct MetroMapView: View {
         followUser = session.usedUserLocation
         selectedLineId = nil
         selectedStationId = session.nearestStation?.id
-        sheetExpanded = true
         if session.usedUserLocation {
             router.isPickingMapLocation = false
         }
