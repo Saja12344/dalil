@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../data/models.dart';
+import '../data/ratings.dart';
 import '../data/store.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../l10n.dart';
 import 'nav.dart';
 
-enum _Sort { walk, nearMe }
+enum _Sort { walk, nearMe, rating }
 
 /// Category list. The category is chosen outside; inside you narrow by
 /// walk time and station, and sort — filters Dalil's data can actually back.
@@ -41,10 +42,19 @@ class _BrowseScreenState extends State<BrowseScreen> {
     final total = items.length;
     if (_walkLimit != null) items = items.where((a) => a.minutes <= _walkLimit!).toList();
     if (_myStation) items = items.where((a) => a.station.id == mine.id).toList();
-    if (_sort == _Sort.walk) {
-      items.sort((a, b) => a.minutes.compareTo(b.minutes));
-    } else {
-      items.sort((a, b) => a.place.point.metersTo(state.anchor).compareTo(b.place.point.metersTo(state.anchor)));
+    final ratings = state.ratings;
+    switch (_sort) {
+      case _Sort.walk:
+        items.sort((a, b) => a.minutes.compareTo(b.minutes));
+      case _Sort.nearMe:
+        items.sort((a, b) => a.place.point.metersTo(state.anchor).compareTo(b.place.point.metersTo(state.anchor)));
+      case _Sort.rating:
+        items.sort((a, b) {
+          final ra = ratings.count(a.place.id) > 0, rb = ratings.count(b.place.id) > 0;
+          if (ra != rb) return ra ? -1 : 1;
+          if (ra) return ratings.score(b.place.id).compareTo(ratings.score(a.place.id));
+          return a.minutes.compareTo(b.minutes);
+        });
     }
 
     return Scaffold(
@@ -94,10 +104,16 @@ class _BrowseScreenState extends State<BrowseScreen> {
           itemBuilder: (_) => [
             PopupMenuItem(value: _Sort.walk, child: Text(t('browse.sort.walk'), style: DType.body.copyWith(color: DColors.text))),
             PopupMenuItem(value: _Sort.nearMe, child: Text(t('browse.sort.me'), style: DType.body.copyWith(color: DColors.text))),
+            if (AppScope.read(context).ratings.available && Ratings.ratable(widget.category))
+              PopupMenuItem(value: _Sort.rating, child: Text(t('sort.topRated'), style: DType.body.copyWith(color: DColors.text))),
           ],
           child: IgnorePointer(
             child: DChip(
-              label: t(_sort == _Sort.walk ? 'browse.sort.walk' : 'browse.sort.me'),
+              label: t(switch (_sort) {
+                _Sort.walk => 'browse.sort.walk',
+                _Sort.nearMe => 'browse.sort.me',
+                _Sort.rating => 'sort.topRated',
+              }),
               icon: Icons.swap_vert_rounded,
               trailing: Icons.expand_more_rounded,
               onTap: () {},

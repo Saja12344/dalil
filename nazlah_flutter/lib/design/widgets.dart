@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/models.dart';
+import '../data/store.dart';
 import '../l10n.dart';
 import 'tokens.dart';
 
@@ -409,15 +410,21 @@ IconData categoryIcon(PlaceCategory c) => switch (c) {
       PlaceCategory.gym => Icons.fitness_center_outlined,
     };
 
-/// Neo-brutal category icon (ink line, flat category colour, solid shadow)
-/// on a paper tile — the only place category colour appears.
+/// Clean, monochrome category icon on a quiet tile.
 class CategoryTile extends StatelessWidget {
   const CategoryTile(this.category, {super.key, this.size = DSize.thumb});
   final PlaceCategory category;
   final double size;
 
   @override
-  Widget build(BuildContext context) => GlyphTile('assets/icons/${category.key}.svg', size: size);
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: DColors.surfaceHigh, borderRadius: BorderRadius.circular(size * 0.26)),
+      child: Icon(categoryIcon(category), color: DColors.text, size: size * 0.46),
+    );
+  }
 }
 
 /// Paper tile holding one of Dalil's SVG glyphs (categories, station, exit, walk…).
@@ -449,10 +456,13 @@ class PlaceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = T.of(context);
     final p = access.place;
-    final sub = showStation ? '${t.category(p.category)} · ${t.nearStation(access.station.name(t.ar))}' : t.category(p.category);
+    final ratings = AppScope.of(context).ratings;
+    final avg = ratings.available ? ratings.average(p.id) : null;
+    final base = showStation ? '${t.category(p.category)} · ${t.nearStation(access.station.name(t.ar))}' : t.category(p.category);
+    final sub = avg == null ? base : '★ ${t.rating(avg)} · $base';
     return Pressable(
       onTap: onTap,
-      semanticLabel: '${p.name(t.ar)}، $sub، ${t.min(access.minutes)}',
+      semanticLabel: [p.name(t.ar), sub, t.min(access.minutes)].join(t.ar ? '، ' : ', '),
       child: Container(
         constraints: const BoxConstraints(minHeight: DSize.row),
         padding: const EdgeInsets.symmetric(horizontal: DSpace.sm, vertical: DSpace.sm),

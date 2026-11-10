@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/store.dart';
 import '../design/tokens.dart';
 import '../l10n.dart';
 import 'account.dart';
@@ -21,7 +22,7 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
+class _ShellState extends State<Shell> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _fade = AnimationController(vsync: this, duration: DMotion.quick, value: 1);
   final _tabs = ShellTabs.instance;
   int _index = 0;
@@ -30,6 +31,13 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     _tabs.addListener(_onTab);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    // Pick up a location turned on in Settings, without prompting again.
+    if (s == AppLifecycleState.resumed) AppScope.read(context).refreshLocation(ask: false);
   }
 
   void _onTab() {
@@ -42,6 +50,7 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     _tabs.removeListener(_onTab);
+    WidgetsBinding.instance.removeObserver(this);
     _fade.dispose();
     super.dispose();
   }

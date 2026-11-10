@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:geolocator/geolocator.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
@@ -51,11 +53,15 @@ class TripPlan {
 
 /// One instruction, used by both the board and live guidance.
 class TripStep {
-  TripStep({required this.title, required this.detail, required this.rail, this.line});
+  TripStep({required this.title, required this.detail, required this.rail, required this.target, required this.arriveWithin, this.line});
   final String title;
   final String detail;
   final Rail rail;
   final LineColor? line;
+  /// Where this step ends; reaching it moves guidance to the next step.
+  final GeoPoint target;
+  /// How close (metres) counts as arrived. Wider for stations (GPS is weak underground).
+  final double arriveWithin;
 }
 
 List<TripStep> tripSteps(TripPlan plan, T t) {
@@ -64,6 +70,8 @@ List<TripStep> tripSteps(TripPlan plan, T t) {
       title: '${t('trip.walkTo')} ${plan.origin.name(t.ar)}',
       detail: t.walk(Walk.minutes(plan.originMeters), plan.originMeters),
       rail: const WalkRail(),
+      target: plan.origin.point,
+      arriveWithin: 60,
     ),
   ];
   for (final r in plan.rides) {
@@ -72,6 +80,8 @@ List<TripStep> tripSteps(TripPlan plan, T t) {
       detail: '${r.line.name(t.ar)} · ${t.toward(r.toward.name(t.ar))} · ${t.stops(r.stops)}',
       rail: RideRail(r.line.color),
       line: r.line.color,
+      target: r.to.point,
+      arriveWithin: 180,
     ));
   }
   final exit = plan.target.exit;
@@ -79,6 +89,8 @@ List<TripStep> tripSteps(TripPlan plan, T t) {
     title: '${t('trip.walkTo')} ${plan.target.title}',
     detail: [if (exit != null) t.exit(exit.number), t.walk(plan.target.walkMinutes, plan.target.walkMeters)].join(' · '),
     rail: const WalkRail(),
+    target: plan.target.point,
+    arriveWithin: 40,
   ));
   return steps;
 }
@@ -374,6 +386,41 @@ class GuidanceScreen extends StatefulWidget {
 
 class _GuidanceScreenState extends State<GuidanceScreen> {
   int _i = 0;
+  StreamSubscription<Position>? _gps;
+  int? _metersLeft;
+
+  @override
+  void initState() {
+    super.initState();
+    // Follow the user: live distance to the end of the step, auto-advance on arrival.
+    _gps = Geolocator.getPositionStream(
+      locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 10),
+    ).listen(_onPosition, onError: (_) {});
+  }
+
+  @override
+  void dispose() {
+    _gps?.cancel();
+    super.dispose();
+  }
+
+  void _onPosition(Position pos) {
+    if (!mounted) return;
+    final here = GeoPoint(pos.latitude, pos.longitude);
+    AppScope.read(context).updatePosition(here);
+    final steps = tripSteps(widget.plan, T(AppScope.read(context).isAr));
+    final step = steps[_i];
+    final left = here.metersTo(step.target).round();
+    if (left <= step.arriveWithin && _i < steps.length - 1) {
+      HapticFeedback.heavyImpact();
+      setState(() {
+        _i++;
+        _metersLeft = null;
+      });
+    } else {
+      setState(() => _metersLeft = left);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -433,6 +480,13 @@ class _GuidanceScreenState extends State<GuidanceScreen> {
                     Semantics(liveRegion: true, child: Text(step.title, style: DType.poster.copyWith(color: fg))),
                     const SizedBox(height: DSpace.sm),
                     Text(step.detail, style: DType.headline.copyWith(color: fg.withValues(alpha: 0.8))),
+                    if (_metersLeft != null && step.line == null) ...[
+                      const SizedBox(height: DSpace.md),
+                      Text(
+                        '${t('trip.left')} ${t.distance(_metersLeft!)}',
+                        style: DType.title.copyWith(color: fg, fontFeatures: const [FontFeature.tabularFigures()]),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -441,7 +495,10 @@ class _GuidanceScreenState extends State<GuidanceScreen> {
                 children: [
                   if (_i > 0)
                     Expanded(
-                      child: _GuideButton(label: t('trip.back'), fg: fg, filled: false, onTap: () => setState(() => _i--)),
+                      child: _GuideButton(label: t('trip.back'), fg: fg, filled: false, onTap: () => setState(() {
+                        _i--;
+                        _metersLeft = null;
+                      })),
                     ),
                   if (_i > 0) const SizedBox(width: DSpace.sm),
                   Expanded(
@@ -455,7 +512,10 @@ class _GuidanceScreenState extends State<GuidanceScreen> {
                         if (last) {
                           Navigator.of(context).popUntil((r) => r.isFirst);
                         } else {
-                          setState(() => _i++);
+                          setState(() {
+                            _i++;
+                            _metersLeft = null;
+                          });
                         }
                       },
                     ),

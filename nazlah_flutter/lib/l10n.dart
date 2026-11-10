@@ -45,6 +45,18 @@ class T {
     return '$n مكان';
   }
 
+  String rating(double v) => ar ? v.toStringAsFixed(1).replaceAll('.', '٫') : v.toStringAsFixed(1);
+
+  String ratingsCount(int n) {
+    if (!ar) return n == 1 ? '1 rating' : '$n ratings';
+    if (n == 1) return 'تقييم واحد';
+    if (n == 2) return 'تقييمان';
+    if (n <= 10) return '$n تقييمات';
+    return '$n تقييم';
+  }
+
+  String starsLabel(int n) => ar ? (n == 1 ? 'نجمة واحدة' : n == 2 ? 'نجمتان' : '$n نجوم') : (n == 1 ? '1 star' : '$n stars');
+
   String category(PlaceCategory c) => this('cat.${c.key}');
   String categoryPlural(PlaceCategory c) => this('cats.${c.key}');
 
@@ -57,6 +69,45 @@ class T {
   String tag(String t) => this('tag.$t');
 
   static const _ar = <String, String>{
+    'loc.title': 'فعّل الموقع عشان نخطط رحلتك',
+    'loc.offBody': 'خدمات الموقع مقفلة في جوالك. فعّلها من الإعدادات ونرجع لك مباشرة بأقرب محطة وخطّة الرحلة من مكانك.',
+    'loc.deniedBody': 'نحتاج موقعك لنعرف أقرب محطة لك ونمشي معك خطوة بخطوة. موقعك يبقى على جهازك.',
+    'loc.blockedBody': 'سبق ورفضت إذن الموقع. افتح إعدادات دليل وفعّل «الموقع» ثم ارجع هنا.',
+    'loc.openSettings': 'افتح إعدادات الموقع',
+    'loc.openAppSettings': 'افتح إعدادات دليل',
+    'loc.allow': 'اسمح بالموقع',
+    'loc.notNow': 'ليس الآن',
+    'trip.left': 'باقي',
+    'onb.skip': 'تخطّي',
+    'onb.next': 'التالي',
+    'onb.allow': 'فعّل الموقع وابدأ',
+    'onb.later': 'لاحقاً',
+    'onb.1.title': 'دليلك من المحطة لوجهتك',
+    'onb.1.body': 'دليل يربط مترو الرياض بالأماكن حوله: وين تنزل، ومن أي مخرج تطلع، وكم تمشي.',
+    'onb.2.title': 'أقرب محطة لك',
+    'onb.2.body': 'تشوف أقرب محطة واتجاهات القطارات منها أول ما تفتح التطبيق.',
+    'onb.3.title': 'المخرج الصح والمشي',
+    'onb.3.body': 'لكل مكان نقول لك أنسب مخرج وكم دقيقة مشي من المحطة.',
+    'onb.4.title': 'رحلتك خطوة بخطوة',
+    'onb.4.body': 'خطّط من مكانك، وخلّ دليل يمشي معك: يعرف وين وصلت وينقلك للخطوة اللي بعدها.',
+    'onb.sampleStation': 'بنك البلاد',
+    'onb.minWalk': 'دقائق مشي',
+    'onb.step1': 'امشِ إلى المحطة',
+    'onb.step2': 'اركب الأزرق',
+    'onb.step3': 'حوّل للأصفر',
+    'onb.step4': 'امشِ لوجهتك',
+    'rate.prompt': 'قيّم المكان',
+    'rate.yours': 'تقييمك',
+    'rate.none': 'ما فيه تقييمات بعد — كن أول من يقيّم',
+    'rate.thanks': 'شكراً، انحفظ تقييمك',
+    'rate.failed': 'ما قدرنا نحفظ التقييم. تأكد من الاتصال.',
+    'sort.nearest': 'الأقرب',
+    'sort.topRated': 'الأعلى تقييماً',
+    'widget.nearest': 'أقرب محطة',
+    'widget.discover': 'اكتشف',
+    'widget.top': 'الأعلى تقييماً',
+    'widget.topEmpty': 'ما فيه تقييمات بعد',
+    'widget.topEmptySub': 'قيّم مطعمك المفضل من دليل',
     'brand': 'دليل',
     'tagline': 'انزل المحطة، واتبع دليلك',
     'tab.home': 'الرئيسية',
@@ -187,6 +238,45 @@ class T {
   };
 
   static const _en = <String, String>{
+    'loc.title': 'Turn on location to plan your trip',
+    'loc.offBody': 'Location services are off on your phone. Turn them on in Settings and we will plan from where you are.',
+    'loc.deniedBody': 'We need your location to find your nearest station and guide you step by step. It stays on your phone.',
+    'loc.blockedBody': 'Location permission was refused before. Open Dalil settings, allow Location, then come back.',
+    'loc.openSettings': 'Open location settings',
+    'loc.openAppSettings': 'Open Dalil settings',
+    'loc.allow': 'Allow location',
+    'loc.notNow': 'Not now',
+    'trip.left': 'Left',
+    'onb.skip': 'Skip',
+    'onb.next': 'Next',
+    'onb.allow': 'Turn on location and start',
+    'onb.later': 'Later',
+    'onb.1.title': 'From the station to your place',
+    'onb.1.body': 'Dalil links Riyadh Metro to the places around it: where to get off, which exit to take, and how far to walk.',
+    'onb.2.title': 'Your nearest station',
+    'onb.2.body': 'See your nearest station and the trains leaving it the moment you open the app.',
+    'onb.3.title': 'The right exit, the real walk',
+    'onb.3.body': 'For every place we tell you the best exit and the minutes on foot from the station.',
+    'onb.4.title': 'Your trip, step by step',
+    'onb.4.body': 'Plan from where you are and Dalil walks with you: it knows where you are and moves to the next step.',
+    'onb.sampleStation': 'Bank Albilad',
+    'onb.minWalk': 'minutes on foot',
+    'onb.step1': 'Walk to the station',
+    'onb.step2': 'Ride the Blue line',
+    'onb.step3': 'Change to Yellow',
+    'onb.step4': 'Walk to your place',
+    'rate.prompt': 'Rate this place',
+    'rate.yours': 'Your rating',
+    'rate.none': 'No ratings yet — be the first',
+    'rate.thanks': 'Thanks, your rating is saved',
+    'rate.failed': 'Couldn\'t save your rating. Check your connection.',
+    'sort.nearest': 'Nearest',
+    'sort.topRated': 'Top rated',
+    'widget.nearest': 'Nearest station',
+    'widget.discover': 'Discover',
+    'widget.top': 'Top rated',
+    'widget.topEmpty': 'No ratings yet',
+    'widget.topEmptySub': 'Rate your favourite spot in Dalil',
     'brand': 'Dalil',
     'tagline': 'Get off, follow your guide',
     'tab.home': 'Home',

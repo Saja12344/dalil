@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_dalil">دليل</string>
+    <string name="widget_open_app">افتح دليل للتحديث</string>
+    <string name="widget_nearest_name">أقرب محطة</string>
+    <string name="widget_nearest_desc">أقرب محطة مترو لك وكم تمشي لها</string>
+    <string name="widget_discover_name">اكتشف</string>
+    <string name="widget_discover_desc">مكان قرب المترو تجرّبه</string>
+    <string name="widget_top_name">الأعلى تقييماً</string>
+    <string name="widget_top_desc">أعلى مكان تقييماً من مستخدمي دليل</string>
+</resources>

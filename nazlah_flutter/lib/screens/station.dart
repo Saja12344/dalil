@@ -190,25 +190,62 @@ class _Exits extends StatelessWidget {
   }
 }
 
-class _Nearby extends StatelessWidget {
+/// Places around the station, sorted by walk (default) or by user rating.
+class _Nearby extends StatefulWidget {
   const _Nearby({required this.station, required this.catalog});
   final Station station;
   final Catalog catalog;
 
   @override
+  State<_Nearby> createState() => _NearbyState();
+}
+
+class _NearbyState extends State<_Nearby> {
+  bool _byRating = false;
+
+  @override
   Widget build(BuildContext context) {
     final t = T.of(context);
-    final items = catalog.placesAt(station.id);
+    final ratings = AppScope.of(context).ratings;
+    final items = [...widget.catalog.placesAt(widget.station.id)];
     if (items.isEmpty) return Note(t('home.empty'));
+    final canRate = ratings.available;
+    if (canRate && _byRating) {
+      // Rated places first (best score), then the rest by walk.
+      items.sort((a, b) {
+        final ra = ratings.count(a.place.id) > 0, rb = ratings.count(b.place.id) > 0;
+        if (ra != rb) return ra ? -1 : 1;
+        if (ra) return ratings.score(b.place.id).compareTo(ratings.score(a.place.id));
+        return a.minutes.compareTo(b.minutes);
+      });
+    }
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (canRate) ...[
+          Row(
+            children: [
+              DChip(
+                label: t('sort.nearest'),
+                icon: Icons.directions_walk_rounded,
+                selected: !_byRating,
+                onTap: () => setState(() => _byRating = false),
+              ),
+              const SizedBox(width: DSpace.xs),
+              DChip(
+                label: t('sort.topRated'),
+                icon: Icons.star_outline_rounded,
+                selected: _byRating,
+                onTap: () => setState(() => _byRating = true),
+              ),
+            ],
+          ),
+          const SizedBox(height: DSpace.sm),
+        ],
         for (var i = 0; i < items.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: DSpace.xs),
-            child: Reveal(
-              index: i,
-              child: PlaceRow(items[i], showStation: false, onTap: () => Nav.place(context, items[i].place.id)),
-            ),
+            child: PlaceRow(items[i], showStation: false, onTap: () => Nav.place(context, items[i].place.id)),
           ),
       ],
     );

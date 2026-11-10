@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_dalil">Dalil</string>
+    <string name="widget_open_app">Open Dalil to update</string>
+    <string name="widget_nearest_name">Nearest station</string>
+    <string name="widget_nearest_desc">Your nearest metro station and the walk to it</string>
+    <string name="widget_discover_name">Discover</string>
+    <string name="widget_discover_desc">A place near the metro to try</string>
+    <string name="widget_top_name">Top rated</string>
+    <string name="widget_top_desc">The best-rated place by Dalil users</string>
+</resources>

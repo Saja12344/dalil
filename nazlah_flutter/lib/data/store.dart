@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models.dart';
+import 'ratings.dart';
 
 enum SavedKind { home, work, custom }
 
@@ -25,12 +26,17 @@ class SavedLocation {
       );
 }
 
-enum LocationState { unknown, approximate, live }
+/// unknown: not asked yet · off: location services disabled ·
+/// denied / blocked: permission refused (blocked = only fixable in Settings) ·
+/// live: we have a real position.
+enum LocationState { unknown, off, denied, blocked, live }
 
 /// App-wide state. Everything is stored on the device only.
 class AppState extends ChangeNotifier {
-  AppState(this.catalog, this._prefs) {
+  AppState(this.catalog, this._prefs) : ratings = Ratings(_prefs) {
     language = _prefs.getString('language') ?? 'ar';
+    onboarded = _prefs.getBool('onboarded') ?? false;
+    ratings.addListener(notifyListeners);
     savedPlaceIds = (_prefs.getStringList('savedPlaces') ?? const []).toSet();
     final raw = _prefs.getString('savedLocations');
     if (raw != null) {
@@ -46,6 +52,8 @@ class AppState extends ChangeNotifier {
 
   final Catalog catalog;
   final SharedPreferences _prefs;
+  final Ratings ratings;
+  late bool onboarded;
 
   /// Fallback until the user shares location: KAFD area.
   static const fallback = GeoPoint(24.6965, 46.6837);
@@ -57,11 +65,18 @@ class AppState extends ChangeNotifier {
   LocationState locationState = LocationState.unknown;
 
   bool get isAr => language == 'ar';
+  bool get hasLiveLocation => locationState == LocationState.live;
   Station get nearestStation => catalog.nearestStation(anchor);
 
   static Future<AppState> open() async {
     final results = await Future.wait([Catalog.load(), SharedPreferences.getInstance()]);
     return AppState(results[0] as Catalog, results[1] as SharedPreferences);
+  }
+
+  Future<void> finishOnboarding() async {
+    onboarded = true;
+    notifyListeners();
+    await _prefs.setBool('onboarded', true);
   }
 
   Future<void> setLanguage(String v) async {
@@ -111,31 +126,55 @@ class AppState extends ChangeNotifier {
   Future<void> _persistLocations() =>
       _prefs.setString('savedLocations', json.encode([for (final l in savedLocations) l.toJson()]));
 
-  /// Asks for location once; keeps the fallback when denied.
-  Future<void> refreshLocation() async {
+  /// Reads the location. With [ask] the system permission prompt may show;
+  /// without it (e.g. returning from Settings) nothing is prompted.
+  Future<void> refreshLocation({bool ask = true}) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        locationState = LocationState.approximate;
-        notifyListeners();
+        _setLocation(LocationState.off);
         return;
       }
       var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
+      if (permission == LocationPermission.denied && ask) {
         permission = await Geolocator.requestPermission();
       }
-      if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
-        locationState = LocationState.approximate;
-        notifyListeners();
+      if (permission == LocationPermission.deniedForever) {
+        _setLocation(LocationState.blocked);
+        return;
+      }
+      if (permission == LocationPermission.denied) {
+        _setLocation(LocationState.denied);
         return;
       }
       final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 8)),
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 10)),
       );
-      anchor = GeoPoint(pos.latitude, pos.longitude);
-      locationState = LocationState.live;
+      updatePosition(GeoPoint(pos.latitude, pos.longitude));
     } catch (_) {
-      locationState = LocationState.approximate;
+      if (locationState != LocationState.live) _setLocation(LocationState.denied);
     }
+  }
+
+  void updatePosition(GeoPoint p) {
+    anchor = p;
+    locationState = LocationState.live;
+    notifyListeners();
+  }
+
+  /// Sends the user where they can turn location on.
+  Future<void> openLocationFix() async {
+    switch (locationState) {
+      case LocationState.off:
+        await Geolocator.openLocationSettings();
+      case LocationState.blocked:
+        await Geolocator.openAppSettings();
+      default:
+        await refreshLocation();
+    }
+  }
+
+  void _setLocation(LocationState s) {
+    locationState = s;
     notifyListeners();
   }
 }

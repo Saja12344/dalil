@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'data/store.dart';
+import 'data/widget_sync.dart';
 import 'design/tokens.dart';
+import 'screens/onboarding.dart';
 import 'screens/shell.dart';
 
 Future<void> main() async {
@@ -16,7 +18,10 @@ Future<void> main() async {
   ));
   final state = await AppState.open();
   runApp(DalilApp(state: state));
-  state.refreshLocation();
+  // Only ask for location after onboarding has explained why.
+  if (state.onboarded) await state.refreshLocation();
+  await state.ratings.init();
+  WidgetSync.attach(state);
 }
 
 class DalilApp extends StatelessWidget {
@@ -39,7 +44,7 @@ class DalilApp extends StatelessWidget {
             textDirection: state.isAr ? TextDirection.rtl : TextDirection.ltr,
             child: child!,
           ),
-          home: const Shell(),
+          home: state.onboarded ? const Shell() : const OnboardingScreen(),
         ),
       ),
     );

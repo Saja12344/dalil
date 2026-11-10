@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import 'browse.dart';
+import 'location_gate.dart';
 import 'map.dart';
 import 'place.dart';
 import 'search.dart';
@@ -40,7 +41,11 @@ abstract final class Nav {
 
   static void station(BuildContext context, Station s, {int tab = 0}) => _push(context, StationScreen(station: s, initialTab: tab));
   static void place(BuildContext context, String placeId) => _push(context, PlaceScreen(placeId: placeId));
-  static void trip(BuildContext context, TripTarget target) => _push(context, TripScreen(target: target));
+  /// Trips start from where you are, so location must be on first.
+  static Future<void> trip(BuildContext context, TripTarget target) async {
+    if (!await ensureLiveLocation(context)) return;
+    if (context.mounted) await _push(context, TripScreen(target: target));
+  }
   static void browse(BuildContext context, PlaceCategory c) => _push(context, BrowseScreen(category: c));
   static void search(BuildContext context) => _push(context, const SearchScreen());
 

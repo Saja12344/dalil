@@ -159,7 +159,8 @@ class Place {
   final String? mapsUrl;
 
   String name(bool ar) => ar ? nameAr : nameEn;
-  String? note(bool ar) => ar ? noteAr : (noteEn ?? noteAr);
+  /// No fallback across languages: an English UI never shows the Arabic note.
+  String? note(bool ar) => ar ? noteAr : noteEn;
   bool get insideStation => relation == 'insideStation' || relation == 'directlyConnected';
 
   factory Place.fromJson(Map<String, dynamic> j) => Place(

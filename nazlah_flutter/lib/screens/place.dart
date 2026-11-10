@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/models.dart';
+import '../data/ratings.dart';
 import '../data/store.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
@@ -74,6 +75,10 @@ class PlaceScreen extends StatelessWidget {
                   Note(t('place.insideStation'), icon: Icons.subway_outlined)
                 else if (exit != null)
                   _ExitCard(exit: exit),
+                if (state.ratings.available && Ratings.ratable(p.category)) ...[
+                  const SizedBox(height: DSpace.sm),
+                  _RatingCard(placeId: p.id),
+                ],
                 if (p.tags.isNotEmpty) ...[
                   const SizedBox(height: DSpace.md),
                   Wrap(
@@ -267,3 +272,88 @@ class BottomActionBar extends StatelessWidget {
   }
 }
 
+
+/// Shared rating: average + count, and the user's own stars (tap to rate/change).
+class _RatingCard extends StatefulWidget {
+  const _RatingCard({required this.placeId});
+  final String placeId;
+
+  @override
+  State<_RatingCard> createState() => _RatingCardState();
+}
+
+class _RatingCardState extends State<_RatingCard> {
+  bool _saving = false;
+
+  Future<void> _rate(int stars) async {
+    final state = AppScope.read(context);
+    final t = T(state.isAr);
+    setState(() => _saving = true);
+    final ok = await state.ratings.rate(widget.placeId, stars);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t(ok ? 'rate.thanks' : 'rate.failed'))));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = AppScope.of(context).ratings;
+    final t = T.of(context);
+    final avg = r.average(widget.placeId);
+    final n = r.count(widget.placeId);
+    final mine = r.mine(widget.placeId) ?? 0;
+    return Container(
+      padding: const EdgeInsets.all(DSpace.md),
+      decoration: BoxDecoration(color: DColors.surface, borderRadius: BorderRadius.circular(DRadius.md)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                avg == null ? '—' : t.rating(avg),
+                style: DType.display.copyWith(color: DColors.text, height: 1, fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
+              const SizedBox(width: DSpace.xs),
+              Expanded(
+                child: Text(
+                  avg == null ? t('rate.none') : t.ratingsCount(n),
+                  style: DType.label.copyWith(color: DColors.textMuted),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: DSpace.sm),
+          Text(t(mine == 0 ? 'rate.prompt' : 'rate.yours'), style: DType.label.copyWith(color: DColors.text, fontWeight: FontWeight.w600)),
+          const SizedBox(height: DSpace.xxs),
+          Row(
+            children: [
+              for (var i = 1; i <= 5; i++)
+                Semantics(
+                  button: true,
+                  selected: i <= mine,
+                  label: t.starsLabel(i),
+                  excludeSemantics: true,
+                  child: IconButton(
+                    onPressed: _saving ? null : () => _rate(i),
+                    iconSize: 32,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: DSize.touch, minHeight: DSize.touch),
+                    icon: Icon(
+                      i <= mine ? Icons.star_rounded : Icons.star_outline_rounded,
+                      color: i <= mine ? DColors.text : DColors.textMuted,
+                    ),
+                  ),
+                ),
+              if (_saving) ...[
+                const SizedBox(width: DSpace.xs),
+                const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: DColors.textMuted)),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

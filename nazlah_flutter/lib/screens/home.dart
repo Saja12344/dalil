@@ -71,7 +71,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = T.of(context);
-    final approximate = state.locationState == LocationState.approximate;
+    final approximate = !state.hasLiveLocation;
     return SizedBox(
       height: DSize.touch,
       child: Row(
@@ -84,7 +84,7 @@ class _Header extends StatelessWidget {
             DChip(
               label: t('home.enableLocation'),
               icon: Icons.near_me_outlined,
-              onTap: state.refreshLocation,
+              onTap: state.openLocationFix,
             ),
         ],
       ),
@@ -220,7 +220,7 @@ class _NearestStation extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (state.locationState == LocationState.approximate) ...[
+                  if (!state.hasLiveLocation) ...[
                     const SizedBox(height: DSpace.xxs),
                     Text(t('home.approximate'), style: DType.caption.copyWith(color: DColors.textMuted)),
                   ],
@@ -274,7 +274,7 @@ class _CategoryGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: DSpace.xs,
       crossAxisSpacing: DSpace.xs,
-      childAspectRatio: 0.82,
+      childAspectRatio: 0.95,
       children: [
         for (final c in browseCategories)
           Pressable(
@@ -286,7 +286,7 @@ class _CategoryGrid extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CategoryTile(c, size: 48),
+                  Icon(categoryIcon(c), color: DColors.text, size: 28),
                   const SizedBox(height: DSpace.xs),
                   Text(
                     t.categoryPlural(c),

@@ -77,7 +77,7 @@ class LocationList extends StatelessWidget {
             onTap: () => editMode
                 ? Nav.pick(context, l.kind, replaceId: l.id)
                 : Nav.trip(context, TripTarget.saved(state.catalog, l, title)),
-            semanticLabel: '$title، ${t('saved.nearest')} ${station.name(t.ar)}',
+            semanticLabel: '$title${t.ar ? '، ' : ', '}${t('saved.nearest')} ${station.name(t.ar)}',
             child: Container(
               constraints: const BoxConstraints(minHeight: DSize.row),
               padding: const EdgeInsets.all(DSpace.sm),

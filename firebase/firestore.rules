@@ -50,5 +50,33 @@ service cloud.firestore {
       allow read: if signedIn() && (resource.data.userId == request.auth.uid || isStaff());
       allow update: if isStaff();
     }
+
+    // Shared place ratings (anonymous auth). The aggregate may only change by
+    // exactly the caller's own vote, which is written in the same transaction.
+    function myVotePath(placeId) {
+      return /databases/$(database)/documents/placeRatings/$(placeId)/votes/$(request.auth.uid);
+    }
+    function starsBefore(placeId) {
+      return exists(myVotePath(placeId)) ? get(myVotePath(placeId)).data.stars : 0;
+    }
+
+    match /placeRatings/{placeId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['sum', 'count', 'updatedAt'])
+        && existsAfter(myVotePath(placeId))
+        && request.resource.data.sum ==
+             (resource == null ? 0 : resource.data.sum) - starsBefore(placeId) + getAfter(myVotePath(placeId)).data.stars
+        && request.resource.data.count ==
+             (resource == null ? 0 : resource.data.count) + (exists(myVotePath(placeId)) ? 0 : 1);
+
+      match /votes/{uid} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['stars', 'at'])
+          && request.resource.data.stars is int
+          && request.resource.data.stars >= 1 && request.resource.data.stars <= 5;
+      }
+    }
   }
 }
