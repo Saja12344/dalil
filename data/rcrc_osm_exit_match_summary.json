@@ -1,0 +1,609 @@
+{
+  "generated_at": "2026-10-04T20:31:16.096611+00:00",
+  "sources": {
+    "rcrc": "https://opendata.rcrc.gov.sa/api/explore/v2.1/catalog/datasets/metro-stations-in-riyadh-by-metro-line-and-station-type-2024/records/?lang=ar&limit=100&offset=0",
+    "osm_geojson": "/Users/sajakhalid/Downloads/export.geojson",
+    "originals_not_modified": true,
+    "rcrc_snapshot": "/Users/sajakhalid/Downloads/resum/metro/data/rcrc_stations_94.snapshot.json"
+  },
+  "matching_rules": {
+    "match_if_nearest_within_m": 250.0,
+    "matched_distant_within_m": 320.0,
+    "unmatched_beyond_m": 320.0,
+    "min_gap_to_second_station_m": 80.0,
+    "name_override_max_m": 500.0,
+    "interchange_cluster_m": 80.0
+  },
+  "total_rcrc_stations": 94,
+  "total_physical_stations": 83,
+  "total_osm_subway_entrances": 245,
+  "number_of_entrances_successfully_matched": 244,
+  "number_of_matched_strict": 239,
+  "number_of_matched_distant": 5,
+  "number_of_unmatched_entrances": 1,
+  "number_of_ambiguous_matches": 0,
+  "stations_with_zero_matched_exits": 6,
+  "exits_per_station": [
+    {
+      "station_code": "S07",
+      "station_name_ar": "stc",
+      "station_name_en": "stc",
+      "matched_exits": 8,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S75",
+      "station_name_ar": "ميدان أبو ظبي",
+      "station_name_en": "Abu Dhabi square",
+      "matched_exits": 7,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S09",
+      "station_name_ar": "العروبة",
+      "station_name_en": "Al Urubah",
+      "matched_exits": 6,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S06",
+      "station_name_ar": "حي الملك فهد 2",
+      "station_name_en": "King Fahad District 2",
+      "matched_exits": 5,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S23",
+      "station_name_ar": "مركز النقل العام",
+      "station_name_en": "Transportation Center",
+      "matched_exits": 5,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S36",
+      "station_name_ar": "الحمراء",
+      "station_name_en": "Al Hamra",
+      "matched_exits": 5,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S76",
+      "station_name_ar": "الضباب",
+      "station_name_en": "Ad Dhabab",
+      "matched_exits": 5,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S02",
+      "station_name_ar": "د.سليمان الحبيب",
+      "station_name_en": "Dr Sulaiman Al Habib",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S04",
+      "station_name_ar": "المروج",
+      "station_name_en": "Al Murooj",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S08",
+      "station_name_ar": "الورود 2",
+      "station_name_en": "Al Wurud 2",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S10",
+      "station_name_ar": "مصرف الانماء",
+      "station_name_en": "Alinma Bank",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S11",
+      "station_name_ar": "بنك البلاد",
+      "station_name_en": "Bank Albilad",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S12",
+      "station_name_ar": "مكتبة الملك فهد",
+      "station_name_en": "King Fahad Library",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S13",
+      "station_name_ar": "وزارة الداخلية",
+      "station_name_en": "Ministry of Interior",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S22",
+      "station_name_ar": "مستشفى الايمان",
+      "station_name_en": "Al Iman Hospital",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S24",
+      "station_name_ar": "العزيزية",
+      "station_name_en": "Al Aziziah",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S25",
+      "station_name_ar": "الدار البيضاء",
+      "station_name_en": "Ad Dar Al Baida",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S26",
+      "station_name_ar": "جامعة الملك سعود",
+      "station_name_en": "King Saud University",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S41",
+      "station_name_ar": "طويق",
+      "station_name_en": "Tuwaiq",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S42",
+      "station_name_ar": "الدوح",
+      "station_name_en": "Ad Douh",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S45",
+      "station_name_ar": "ظهره البديعة",
+      "station_name_en": "Dhahrat Al Badiah",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S47",
+      "station_name_ar": "الجرادية",
+      "station_name_en": "Al Jarradiyah",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S55",
+      "station_name_ar": "حي جرير",
+      "station_name_en": "Jarir District",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S58",
+      "station_name_ar": "النسيم",
+      "station_name_en": "An Naseem",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S61",
+      "station_name_ar": "الربيع",
+      "station_name_en": "Ar Rabi",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S62",
+      "station_name_ar": "طريق عثمان بن عفان",
+      "station_name_en": "Uthman Bin Affan Road",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S65",
+      "station_name_ar": "جامعة الأميرة نورة 2",
+      "station_name_en": "PNU2",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S70",
+      "station_name_ar": "مستشفى الملك عبدالعزيز",
+      "station_name_en": "King Abdulaziz Hospital",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S71",
+      "station_name_ar": "وزارة الدفاع",
+      "station_name_en": "Ministry of Defense",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S72",
+      "station_name_ar": "الوزارات",
+      "station_name_en": "Al Wizarat",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S74",
+      "station_name_ar": "نادي الضباط",
+      "station_name_en": "Officers Club",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S79",
+      "station_name_ar": "غرناطيّة",
+      "station_name_en": "Granadia",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S80",
+      "station_name_ar": "اليرموك",
+      "station_name_en": "Al Yarmuk",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S81",
+      "station_name_ar": "الأندلس",
+      "station_name_en": "Al Andalus",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S83",
+      "station_name_ar": "السلام",
+      "station_name_en": "As Salam",
+      "matched_exits": 4,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S17",
+      "station_name_ar": "البطحاء",
+      "station_name_en": "Al Bat'ha",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S18",
+      "station_name_ar": "قصر الحكم",
+      "station_name_en": "Qasr Al Hokm",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S46",
+      "station_name_ar": "سلطانه",
+      "station_name_en": "Sultanah",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S49",
+      "station_name_ar": "الحلة",
+      "station_name_en": "Al Hilla",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S50",
+      "station_name_ar": "المرقب",
+      "station_name_en": "Al Margab",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S51",
+      "station_name_ar": "الصالحية",
+      "station_name_en": "As Salhiyah",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S56",
+      "station_name_ar": "جامع الراجحي",
+      "station_name_en": "Al Rajhi Grand Mosque",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S64",
+      "station_name_ar": "جامعة الأميرة نورة 1",
+      "station_name_en": "PNU1",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S69",
+      "station_name_ar": "وزارة المالية",
+      "station_name_en": "Ministry of Finance",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S73",
+      "station_name_ar": "التأمينات الاجتماعية",
+      "station_name_en": "GOSI",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S77",
+      "station_name_ar": "السليمانية",
+      "station_name_en": "As Sulimaniyah",
+      "matched_exits": 3,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S01",
+      "station_name_ar": "الأول",
+      "station_name_en": "SAB",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S14",
+      "station_name_ar": "المربع",
+      "station_name_en": "Al Muorabba",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S15",
+      "station_name_ar": "الجوازات",
+      "station_name_en": "Passport Department",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S19",
+      "station_name_ar": "العود",
+      "station_name_en": "Al Owd",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S20",
+      "station_name_ar": "سكيرينة",
+      "station_name_en": "Skirinah",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S21",
+      "station_name_ar": "منفوحة",
+      "station_name_en": "Manfouhah",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S27",
+      "station_name_ar": "واحة الملك سلمان",
+      "station_name_en": "King Salman Oasis",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S28",
+      "station_name_ar": "المدينة التقنية",
+      "station_name_en": "KACST",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S29",
+      "station_name_ar": "التخصصي",
+      "station_name_en": "At Takhassussi",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S30",
+      "station_name_ar": "الورود",
+      "station_name_en": "Al Wurud",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S31",
+      "station_name_ar": "طريق الملك عبدالعزيز",
+      "station_name_en": "King Abdulaziz Road",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S32",
+      "station_name_ar": "وزاره التعليم",
+      "station_name_en": "Ministry of Education",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S33",
+      "station_name_ar": "النزهة",
+      "station_name_en": "An Nuzhah",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S34",
+      "station_name_ar": "مركز الرياض للمعارض",
+      "station_name_en": "Riyadh Exhibition Center",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S35",
+      "station_name_ar": "طريق خالد بن الوليد",
+      "station_name_en": "Khalid Bin Alwaleed Road",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S37",
+      "station_name_ar": "الخليج",
+      "station_name_en": "Al Khaleej",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S38",
+      "station_name_ar": "اشبيليا",
+      "station_name_en": "Ishbiliyah",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S39",
+      "station_name_ar": "مدينة الملك فهد الرياضية",
+      "station_name_en": "King Fahad Sport City",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S43",
+      "station_name_ar": "الغربية",
+      "station_name_en": "Western Station",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S44",
+      "station_name_ar": "شارع عائشة بنت ابي بكر",
+      "station_name_en": "Aishah bint Abi Bakr Street",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S48",
+      "station_name_ar": "مجمع المحاكم",
+      "station_name_en": "Courts Complex",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S53",
+      "station_name_ar": "سكة الحديد",
+      "station_name_en": "Railway",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S57",
+      "station_name_ar": "طريق هارون الرشيد",
+      "station_name_en": "Harun Ar Rashid Road",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S59",
+      "station_name_ar": "شارع حسان بن ثابت",
+      "station_name_en": "Hassan Bin Thabit street",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S63",
+      "station_name_ar": "سابك",
+      "station_name_en": "SABIC",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S78",
+      "station_name_ar": "حديقة الملك سلمان",
+      "station_name_en": "King Salman Park",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S82",
+      "station_name_ar": "طريق خريص",
+      "station_name_en": "Khurais Road",
+      "matched_exits": 2,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S05",
+      "station_name_ar": "حي الملك فهد",
+      "station_name_en": "King Fahad District",
+      "matched_exits": 1,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S52",
+      "station_name_ar": "المدينة الصناعية الأولى",
+      "station_name_en": "First Industrial City",
+      "matched_exits": 1,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S54",
+      "station_name_ar": "الملز",
+      "station_name_en": "Al Malaz",
+      "matched_exits": 1,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S60",
+      "station_name_ar": "خشم العان",
+      "station_name_en": "Khashm Al An",
+      "matched_exits": 1,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S03",
+      "station_name_ar": "المركز المالي",
+      "station_name_en": "KAFD",
+      "matched_exits": 0,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S16",
+      "station_name_ar": "المتحف الوطني",
+      "station_name_en": "National Museum",
+      "matched_exits": 0,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S40",
+      "station_name_ar": "طريق جده",
+      "station_name_en": "Jeddah Road",
+      "matched_exits": 0,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S66",
+      "station_name_ar": "الصالة 5",
+      "station_name_en": "Airport T5",
+      "matched_exits": 0,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S67",
+      "station_name_ar": "الصالة 3-4",
+      "station_name_en": "Airport T3-4",
+      "matched_exits": 0,
+      "ambiguous_exits": 0
+    },
+    {
+      "station_code": "S68",
+      "station_name_ar": "الصالة 1-2",
+      "station_name_en": "Airport T1-2",
+      "matched_exits": 0,
+      "ambiguous_exits": 0
+    }
+  ]
+}

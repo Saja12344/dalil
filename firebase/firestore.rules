@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return request.auth.token.role;
+    }
+
+    function isStaff() {
+      return signedIn() && (role() == 'moderator' || role() == 'admin');
+    }
+
+    match /metroLines/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /metroStations/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /stationExits/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /places/{id} {
+      allow read: if resource.data.verificationStatus == 'verified';
+      allow write: if isStaff();
+    }
+
+    match /placeSubmissions/{id} {
+      allow create: if signedIn() && request.resource.data.submittedBy == request.auth.uid
+                    && request.resource.data.status == 'pendingReview';
+      allow read: if signedIn() && (resource.data.submittedBy == request.auth.uid || isStaff());
+      allow update, delete: if isStaff();
+    }
+
+    match /favorites/{id} {
+      allow read, write: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isStaff());
+      allow update: if isStaff();
+    }
+  }
+}

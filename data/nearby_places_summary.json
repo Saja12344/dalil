@@ -1,0 +1,1591 @@
+{
+  "generated_at": "2026-10-04T20:41:16.562392+00:00",
+  "disclaimer": "Results are OSM-mapped places, not a complete database of Riyadh businesses.",
+  "source": "overpass:https://overpass-api.de/api/interpreter",
+  "overpass_error": null,
+  "fallback_used": false,
+  "search_radius_meters": 1000.0,
+  "distance_definition": "straight-line haversine from exit coordinates to place centroid; not walking distance",
+  "fitness_scope": "leisure=fitness_centre|sports_centre|fitness_station and sport=fitness. Generic leisure=pitch / soccer courts were excluded.",
+  "total_exits_processed": 245,
+  "total_unique_places_in_bbox_classified": 2370,
+  "total_unique_places_linked_to_an_exit": 724,
+  "total_place_exit_relationships": 3428,
+  "places_by_category": {
+    "finance": 93,
+    "health": 83,
+    "shopping": 111,
+    "food": 410,
+    "fitness": 27
+  },
+  "places_by_subcategory": {
+    "atm": 44,
+    "hospital": 42,
+    "supermarket": 87,
+    "bank": 49,
+    "cafe": 91,
+    "gym": 27,
+    "fast_food": 103,
+    "pharmacy": 27,
+    "grocery": 24,
+    "restaurant": 216,
+    "clinic": 14
+  },
+  "relationships_by_category": {
+    "finance": 430,
+    "health": 347,
+    "shopping": 492,
+    "food": 2020,
+    "fitness": 139
+  },
+  "number_of_exits_with_no_nearby_places": 14,
+  "number_of_places_within_250m": 434,
+  "number_of_places_within_500m": 1066,
+  "number_of_places_within_1000m": 3428,
+  "duplicate_count": 13,
+  "unnamed_places_count": 371,
+  "exits_with_no_nearby_places": [
+    {
+      "exit_osm_id": "12336551282",
+      "station_name": "الدار البيضاء",
+      "exit_number": "1"
+    },
+    {
+      "exit_osm_id": "12336551283",
+      "station_name": "الدار البيضاء",
+      "exit_number": "2"
+    },
+    {
+      "exit_osm_id": "12336663057",
+      "station_name": "الدار البيضاء",
+      "exit_number": "3"
+    },
+    {
+      "exit_osm_id": "12336663058",
+      "station_name": "الدار البيضاء",
+      "exit_number": "4"
+    },
+    {
+      "exit_osm_id": "12339160749",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "1"
+    },
+    {
+      "exit_osm_id": "12339160750",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "2"
+    },
+    {
+      "exit_osm_id": "12339160751",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "3"
+    },
+    {
+      "exit_osm_id": "12339235677",
+      "station_name": "السلام",
+      "exit_number": "1"
+    },
+    {
+      "exit_osm_id": "12339235678",
+      "station_name": "السلام",
+      "exit_number": "2"
+    },
+    {
+      "exit_osm_id": "12339235679",
+      "station_name": "السلام",
+      "exit_number": "3"
+    },
+    {
+      "exit_osm_id": "12339235680",
+      "station_name": "السلام",
+      "exit_number": "4"
+    },
+    {
+      "exit_osm_id": "12353551425",
+      "station_name": "مدينة الملك فهد الرياضية",
+      "exit_number": "1"
+    },
+    {
+      "exit_osm_id": "12353551426",
+      "station_name": "مدينة الملك فهد الرياضية",
+      "exit_number": "2"
+    },
+    {
+      "exit_osm_id": "12389972642",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "4"
+    }
+  ],
+  "per_exit": [
+    {
+      "exit_osm_id": "3339202298",
+      "station_name": "جامعة الأميرة نورة 1",
+      "exit_number": "3",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "11435844344",
+      "station_name": "المروج",
+      "exit_number": "2",
+      "nearby_places_count": 18
+    },
+    {
+      "exit_osm_id": "11594503963",
+      "station_name": "د.سليمان الحبيب",
+      "exit_number": "1",
+      "nearby_places_count": 23
+    },
+    {
+      "exit_osm_id": "11594562574",
+      "station_name": "الأول",
+      "exit_number": "2",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "11594562575",
+      "station_name": "stc",
+      "exit_number": "1",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12336494246",
+      "station_name": "حي الملك فهد 2",
+      "exit_number": "1",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12336497170",
+      "station_name": "البطحاء",
+      "exit_number": "1",
+      "nearby_places_count": 18
+    },
+    {
+      "exit_osm_id": "12336502032",
+      "station_name": "العروبة",
+      "exit_number": "1",
+      "nearby_places_count": 44
+    },
+    {
+      "exit_osm_id": "12336507810",
+      "station_name": "المربع",
+      "exit_number": "1",
+      "nearby_places_count": 17
+    },
+    {
+      "exit_osm_id": "12336507812",
+      "station_name": "سكيرينة",
+      "exit_number": "1",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12336507819",
+      "station_name": "منفوحة",
+      "exit_number": "1",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12336512845",
+      "station_name": "الورود 2",
+      "exit_number": "1",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12336513733",
+      "station_name": "وزارة الداخلية",
+      "exit_number": "1",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12336516514",
+      "station_name": "بنك البلاد",
+      "exit_number": "1",
+      "nearby_places_count": 84
+    },
+    {
+      "exit_osm_id": "12336516783",
+      "station_name": "العود",
+      "exit_number": "1",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12336518212",
+      "station_name": "مصرف الانماء",
+      "exit_number": "1",
+      "nearby_places_count": 72
+    },
+    {
+      "exit_osm_id": "12336524404",
+      "station_name": "مكتبة الملك فهد",
+      "exit_number": "1",
+      "nearby_places_count": 56
+    },
+    {
+      "exit_osm_id": "12336535110",
+      "station_name": "الجوازات",
+      "exit_number": "1",
+      "nearby_places_count": 32
+    },
+    {
+      "exit_osm_id": "12336540782",
+      "station_name": "مستشفى الايمان",
+      "exit_number": "1",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12336547333",
+      "station_name": "مركز النقل العام",
+      "exit_number": "1",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12336551282",
+      "station_name": "الدار البيضاء",
+      "exit_number": "1",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12336551283",
+      "station_name": "الدار البيضاء",
+      "exit_number": "2",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12336552897",
+      "station_name": "العزيزية",
+      "exit_number": "1",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12336589636",
+      "station_name": "الأول",
+      "exit_number": "1",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12336589637",
+      "station_name": "د.سليمان الحبيب",
+      "exit_number": "3",
+      "nearby_places_count": 25
+    },
+    {
+      "exit_osm_id": "12336589638",
+      "station_name": "د.سليمان الحبيب",
+      "exit_number": "2",
+      "nearby_places_count": 24
+    },
+    {
+      "exit_osm_id": "12336589639",
+      "station_name": "د.سليمان الحبيب",
+      "exit_number": "4",
+      "nearby_places_count": 24
+    },
+    {
+      "exit_osm_id": "12336589644",
+      "station_name": "المروج",
+      "exit_number": "1",
+      "nearby_places_count": 21
+    },
+    {
+      "exit_osm_id": "12336589645",
+      "station_name": "المروج",
+      "exit_number": "4",
+      "nearby_places_count": 21
+    },
+    {
+      "exit_osm_id": "12336589646",
+      "station_name": "المروج",
+      "exit_number": "3",
+      "nearby_places_count": 18
+    },
+    {
+      "exit_osm_id": "12336663010",
+      "station_name": "حي الملك فهد 2",
+      "exit_number": "2",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12336663011",
+      "station_name": "حي الملك فهد 2",
+      "exit_number": "3",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12336663012",
+      "station_name": "حي الملك فهد 2",
+      "exit_number": "4",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12336663013",
+      "station_name": "حي الملك فهد 2",
+      "exit_number": "5",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12336663014",
+      "station_name": "stc",
+      "exit_number": "2",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12336663015",
+      "station_name": "stc",
+      "exit_number": "3",
+      "nearby_places_count": 17
+    },
+    {
+      "exit_osm_id": "12336663016",
+      "station_name": "stc",
+      "exit_number": "4",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12336663017",
+      "station_name": "stc",
+      "exit_number": "5",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12336663018",
+      "station_name": "stc",
+      "exit_number": "6",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12336663019",
+      "station_name": "stc",
+      "exit_number": "2",
+      "nearby_places_count": 17
+    },
+    {
+      "exit_osm_id": "12336663020",
+      "station_name": "stc",
+      "exit_number": "1",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12336663021",
+      "station_name": "الورود 2",
+      "exit_number": "2",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12336663022",
+      "station_name": "الورود 2",
+      "exit_number": "3",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12336663023",
+      "station_name": "الورود 2",
+      "exit_number": "4",
+      "nearby_places_count": 18
+    },
+    {
+      "exit_osm_id": "12336663024",
+      "station_name": "العروبة",
+      "exit_number": "5",
+      "nearby_places_count": 44
+    },
+    {
+      "exit_osm_id": "12336663025",
+      "station_name": "العروبة",
+      "exit_number": "4",
+      "nearby_places_count": 48
+    },
+    {
+      "exit_osm_id": "12336663026",
+      "station_name": "العروبة",
+      "exit_number": "3",
+      "nearby_places_count": 48
+    },
+    {
+      "exit_osm_id": "12336663027",
+      "station_name": "العروبة",
+      "exit_number": "5",
+      "nearby_places_count": 51
+    },
+    {
+      "exit_osm_id": "12336663028",
+      "station_name": "مصرف الانماء",
+      "exit_number": "2",
+      "nearby_places_count": 73
+    },
+    {
+      "exit_osm_id": "12336663029",
+      "station_name": "مصرف الانماء",
+      "exit_number": "3",
+      "nearby_places_count": 87
+    },
+    {
+      "exit_osm_id": "12336663030",
+      "station_name": "مصرف الانماء",
+      "exit_number": "4",
+      "nearby_places_count": 84
+    },
+    {
+      "exit_osm_id": "12336663031",
+      "station_name": "بنك البلاد",
+      "exit_number": "2",
+      "nearby_places_count": 97
+    },
+    {
+      "exit_osm_id": "12336663032",
+      "station_name": "بنك البلاد",
+      "exit_number": "3",
+      "nearby_places_count": 97
+    },
+    {
+      "exit_osm_id": "12336663033",
+      "station_name": "بنك البلاد",
+      "exit_number": "4",
+      "nearby_places_count": 86
+    },
+    {
+      "exit_osm_id": "12336663034",
+      "station_name": "مكتبة الملك فهد",
+      "exit_number": "2",
+      "nearby_places_count": 64
+    },
+    {
+      "exit_osm_id": "12336663035",
+      "station_name": "مكتبة الملك فهد",
+      "exit_number": "3",
+      "nearby_places_count": 50
+    },
+    {
+      "exit_osm_id": "12336663036",
+      "station_name": "مكتبة الملك فهد",
+      "exit_number": "4",
+      "nearby_places_count": 54
+    },
+    {
+      "exit_osm_id": "12336663037",
+      "station_name": "وزارة الداخلية",
+      "exit_number": "2",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12336663038",
+      "station_name": "وزارة الداخلية",
+      "exit_number": "3",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12336663039",
+      "station_name": "وزارة الداخلية",
+      "exit_number": "4",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12336663040",
+      "station_name": "المربع",
+      "exit_number": "2",
+      "nearby_places_count": 18
+    },
+    {
+      "exit_osm_id": "12336663041",
+      "station_name": "الجوازات",
+      "exit_number": "2",
+      "nearby_places_count": 32
+    },
+    {
+      "exit_osm_id": "12336663042",
+      "station_name": "البطحاء",
+      "exit_number": "2",
+      "nearby_places_count": 21
+    },
+    {
+      "exit_osm_id": "12336663043",
+      "station_name": "البطحاء",
+      "exit_number": "3",
+      "nearby_places_count": 20
+    },
+    {
+      "exit_osm_id": "12336663044",
+      "station_name": "العود",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12336663045",
+      "station_name": "سكيرينة",
+      "exit_number": "2",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12336663046",
+      "station_name": "منفوحة",
+      "exit_number": "2",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12336663047",
+      "station_name": "مستشفى الايمان",
+      "exit_number": "2",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12336663048",
+      "station_name": "مستشفى الايمان",
+      "exit_number": "3",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12336663049",
+      "station_name": "مستشفى الايمان",
+      "exit_number": "4",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12336663050",
+      "station_name": "مركز النقل العام",
+      "exit_number": "2",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12336663051",
+      "station_name": "مركز النقل العام",
+      "exit_number": "3",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12336663052",
+      "station_name": "مركز النقل العام",
+      "exit_number": "4",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12336663053",
+      "station_name": "مركز النقل العام",
+      "exit_number": "5",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12336663054",
+      "station_name": "العزيزية",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12336663055",
+      "station_name": "العزيزية",
+      "exit_number": "3",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12336663056",
+      "station_name": "العزيزية",
+      "exit_number": "4",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12336663057",
+      "station_name": "الدار البيضاء",
+      "exit_number": "3",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12336663058",
+      "station_name": "الدار البيضاء",
+      "exit_number": "4",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12338909100",
+      "station_name": "الربيع",
+      "exit_number": "1",
+      "nearby_places_count": 37
+    },
+    {
+      "exit_osm_id": "12338912301",
+      "station_name": "الربيع",
+      "exit_number": "2",
+      "nearby_places_count": 31
+    },
+    {
+      "exit_osm_id": "12338912302",
+      "station_name": "الربيع",
+      "exit_number": "3",
+      "nearby_places_count": 25
+    },
+    {
+      "exit_osm_id": "12338912303",
+      "station_name": "الربيع",
+      "exit_number": "4",
+      "nearby_places_count": 24
+    },
+    {
+      "exit_osm_id": "12339107273",
+      "station_name": "طريق عثمان بن عفان",
+      "exit_number": "1",
+      "nearby_places_count": 23
+    },
+    {
+      "exit_osm_id": "12339107274",
+      "station_name": "طريق عثمان بن عفان",
+      "exit_number": "2",
+      "nearby_places_count": 23
+    },
+    {
+      "exit_osm_id": "12339107275",
+      "station_name": "طريق عثمان بن عفان",
+      "exit_number": "3",
+      "nearby_places_count": 22
+    },
+    {
+      "exit_osm_id": "12339107276",
+      "station_name": "طريق عثمان بن عفان",
+      "exit_number": "4",
+      "nearby_places_count": 22
+    },
+    {
+      "exit_osm_id": "12339129096",
+      "station_name": "جامعة الأميرة نورة 1",
+      "exit_number": "1",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12339129097",
+      "station_name": "جامعة الأميرة نورة 1",
+      "exit_number": "2",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12339131555",
+      "station_name": "الحمراء",
+      "exit_number": "1",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12339131556",
+      "station_name": "الحمراء",
+      "exit_number": "2",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12339131557",
+      "station_name": "الحمراء",
+      "exit_number": "3",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12339131558",
+      "station_name": "الأندلس",
+      "exit_number": "1",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12339131559",
+      "station_name": "الأندلس",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12339131560",
+      "station_name": "الأندلس",
+      "exit_number": "3",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12339131561",
+      "station_name": "الأندلس",
+      "exit_number": "4",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12339133903",
+      "station_name": "سابك",
+      "exit_number": "1",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12339133904",
+      "station_name": "سابك",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12339155046",
+      "station_name": "غرناطيّة",
+      "exit_number": "1",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12339155047",
+      "station_name": "غرناطيّة",
+      "exit_number": "2",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12339155048",
+      "station_name": "غرناطيّة",
+      "exit_number": "3",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12339155049",
+      "station_name": "غرناطيّة",
+      "exit_number": "4",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12339155050",
+      "station_name": "اليرموك",
+      "exit_number": "1",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12339155051",
+      "station_name": "اليرموك",
+      "exit_number": "2",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12339155052",
+      "station_name": "اليرموك",
+      "exit_number": "3",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12339155053",
+      "station_name": "اليرموك",
+      "exit_number": "4",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12339160749",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "1",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339160750",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "2",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339160751",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "3",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339235674",
+      "station_name": null,
+      "exit_number": "1",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12339235675",
+      "station_name": "طريق خريص",
+      "exit_number": "2",
+      "nearby_places_count": 17
+    },
+    {
+      "exit_osm_id": "12339235676",
+      "station_name": "طريق خريص",
+      "exit_number": "3",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12339235677",
+      "station_name": "السلام",
+      "exit_number": "1",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339235678",
+      "station_name": "السلام",
+      "exit_number": "2",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339235679",
+      "station_name": "السلام",
+      "exit_number": "3",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339235680",
+      "station_name": "السلام",
+      "exit_number": "4",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12339235681",
+      "station_name": "النسيم",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12339235682",
+      "station_name": "النسيم",
+      "exit_number": "2",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12339235683",
+      "station_name": "النسيم",
+      "exit_number": "3",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12339235684",
+      "station_name": "النسيم",
+      "exit_number": "4",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12353383799",
+      "station_name": "قصر الحكم",
+      "exit_number": "1",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12353383800",
+      "station_name": "قصر الحكم",
+      "exit_number": "2",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12353549804",
+      "station_name": "واحة الملك سلمان",
+      "exit_number": "1",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12353549805",
+      "station_name": "واحة الملك سلمان",
+      "exit_number": "2",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12353549806",
+      "station_name": "المدينة التقنية",
+      "exit_number": "1",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12353549807",
+      "station_name": "المدينة التقنية",
+      "exit_number": "2",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12353551406",
+      "station_name": "التخصصي",
+      "exit_number": "1",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12353551407",
+      "station_name": "التخصصي",
+      "exit_number": "2",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12353551408",
+      "station_name": "الورود",
+      "exit_number": "1",
+      "nearby_places_count": 16
+    },
+    {
+      "exit_osm_id": "12353551409",
+      "station_name": "الورود",
+      "exit_number": "2",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12353551410",
+      "station_name": "طريق الملك عبدالعزيز",
+      "exit_number": "1",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12353551411",
+      "station_name": "طريق الملك عبدالعزيز",
+      "exit_number": "2",
+      "nearby_places_count": 12
+    },
+    {
+      "exit_osm_id": "12353551412",
+      "station_name": "وزاره التعليم",
+      "exit_number": "1",
+      "nearby_places_count": 13
+    },
+    {
+      "exit_osm_id": "12353551413",
+      "station_name": "وزاره التعليم",
+      "exit_number": "2",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12353551414",
+      "station_name": "النزهة",
+      "exit_number": "1",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12353551415",
+      "station_name": "مركز الرياض للمعارض",
+      "exit_number": "1",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353551416",
+      "station_name": "مركز الرياض للمعارض",
+      "exit_number": "2",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353551417",
+      "station_name": "طريق خالد بن الوليد",
+      "exit_number": "1",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12353551418",
+      "station_name": "طريق خالد بن الوليد",
+      "exit_number": "2",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12353551419",
+      "station_name": "الحمراء",
+      "exit_number": "1",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12353551420",
+      "station_name": "الحمراء",
+      "exit_number": "2",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12353551421",
+      "station_name": "الخليج",
+      "exit_number": "1",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353551422",
+      "station_name": "الخليج",
+      "exit_number": "2",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353551423",
+      "station_name": "اشبيليا",
+      "exit_number": "1",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12353551424",
+      "station_name": "اشبيليا",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12353551425",
+      "station_name": "مدينة الملك فهد الرياضية",
+      "exit_number": "1",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12353551426",
+      "station_name": "مدينة الملك فهد الرياضية",
+      "exit_number": "2",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12353554101",
+      "station_name": "جامعة الملك سعود",
+      "exit_number": "1",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12353554102",
+      "station_name": "جامعة الملك سعود",
+      "exit_number": "2",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12353554103",
+      "station_name": "جامعة الملك سعود",
+      "exit_number": "3",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12353554104",
+      "station_name": "جامعة الملك سعود",
+      "exit_number": "4",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12353607459",
+      "station_name": "وزارة المالية",
+      "exit_number": "1",
+      "nearby_places_count": 19
+    },
+    {
+      "exit_osm_id": "12353607460",
+      "station_name": "وزارة المالية",
+      "exit_number": "2",
+      "nearby_places_count": 20
+    },
+    {
+      "exit_osm_id": "12353607461",
+      "station_name": "وزارة المالية",
+      "exit_number": "3",
+      "nearby_places_count": 30
+    },
+    {
+      "exit_osm_id": "12353607462",
+      "station_name": "مستشفى الملك عبدالعزيز",
+      "exit_number": "1",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12353607463",
+      "station_name": "مستشفى الملك عبدالعزيز",
+      "exit_number": "2",
+      "nearby_places_count": 14
+    },
+    {
+      "exit_osm_id": "12353607464",
+      "station_name": "مستشفى الملك عبدالعزيز",
+      "exit_number": "3",
+      "nearby_places_count": 15
+    },
+    {
+      "exit_osm_id": "12353607465",
+      "station_name": "مستشفى الملك عبدالعزيز",
+      "exit_number": "4",
+      "nearby_places_count": 14
+    },
+    {
+      "exit_osm_id": "12353648156",
+      "station_name": "وزارة الدفاع",
+      "exit_number": "2",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12353648157",
+      "station_name": "وزارة الدفاع",
+      "exit_number": "3",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353648158",
+      "station_name": "وزارة الدفاع",
+      "exit_number": "4",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353648161",
+      "station_name": "الوزارات",
+      "exit_number": "3",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353648163",
+      "station_name": "التأمينات الاجتماعية",
+      "exit_number": "1",
+      "nearby_places_count": 19
+    },
+    {
+      "exit_osm_id": "12353648164",
+      "station_name": "التأمينات الاجتماعية",
+      "exit_number": "2",
+      "nearby_places_count": 19
+    },
+    {
+      "exit_osm_id": "12353648165",
+      "station_name": "التأمينات الاجتماعية",
+      "exit_number": "3",
+      "nearby_places_count": 19
+    },
+    {
+      "exit_osm_id": "12353648166",
+      "station_name": "نادي الضباط",
+      "exit_number": "1",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12353648167",
+      "station_name": "نادي الضباط",
+      "exit_number": "2",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12353648168",
+      "station_name": "نادي الضباط",
+      "exit_number": "3",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12353648169",
+      "station_name": "نادي الضباط",
+      "exit_number": "4",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "12353804589",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "1",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353804590",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "2",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353804591",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "3",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12353804592",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "4",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353804593",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "5",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12353804594",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "6",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353804595",
+      "station_name": "ميدان أبو ظبي",
+      "exit_number": "7",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353804596",
+      "station_name": "الضباب",
+      "exit_number": "1",
+      "nearby_places_count": 25
+    },
+    {
+      "exit_osm_id": "12353804597",
+      "station_name": "الضباب",
+      "exit_number": "2",
+      "nearby_places_count": 25
+    },
+    {
+      "exit_osm_id": "12353804598",
+      "station_name": "الضباب",
+      "exit_number": "3",
+      "nearby_places_count": 25
+    },
+    {
+      "exit_osm_id": "12353804599",
+      "station_name": "الضباب",
+      "exit_number": "4",
+      "nearby_places_count": 24
+    },
+    {
+      "exit_osm_id": "12353804600",
+      "station_name": "الضباب",
+      "exit_number": "5",
+      "nearby_places_count": 23
+    },
+    {
+      "exit_osm_id": "12353818501",
+      "station_name": "السليمانية",
+      "exit_number": "1",
+      "nearby_places_count": 28
+    },
+    {
+      "exit_osm_id": "12353818502",
+      "station_name": "السليمانية",
+      "exit_number": "4",
+      "nearby_places_count": 28
+    },
+    {
+      "exit_osm_id": "12353818503",
+      "station_name": "السليمانية",
+      "exit_number": "3",
+      "nearby_places_count": 24
+    },
+    {
+      "exit_osm_id": "12353818504",
+      "station_name": "حديقة الملك سلمان",
+      "exit_number": "1",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12353818505",
+      "station_name": "حديقة الملك سلمان",
+      "exit_number": "2",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12354057236",
+      "station_name": "طويق",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12354057237",
+      "station_name": "طويق",
+      "exit_number": "2",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12354057238",
+      "station_name": "طويق",
+      "exit_number": "3",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12354057239",
+      "station_name": "طويق",
+      "exit_number": "4",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12354057240",
+      "station_name": "الدوح",
+      "exit_number": "1",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12354057241",
+      "station_name": "الدوح",
+      "exit_number": "2",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12354057242",
+      "station_name": "الدوح",
+      "exit_number": "3",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12354057243",
+      "station_name": "الدوح",
+      "exit_number": "4",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12357532384",
+      "station_name": "الغربية",
+      "exit_number": "1",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532385",
+      "station_name": "الغربية",
+      "exit_number": "2",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532386",
+      "station_name": "شارع عائشة بنت ابي بكر",
+      "exit_number": null,
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12357532387",
+      "station_name": "شارع عائشة بنت ابي بكر",
+      "exit_number": null,
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12357532388",
+      "station_name": "ظهره البديعة",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357532389",
+      "station_name": "ظهره البديعة",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12357532390",
+      "station_name": "ظهره البديعة",
+      "exit_number": "3",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532391",
+      "station_name": "ظهره البديعة",
+      "exit_number": "4",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532392",
+      "station_name": "سلطانه",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357532393",
+      "station_name": "سلطانه",
+      "exit_number": "3",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357532394",
+      "station_name": "سلطانه",
+      "exit_number": "4",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357532395",
+      "station_name": "الجرادية",
+      "exit_number": "1",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532396",
+      "station_name": "الجرادية",
+      "exit_number": "2",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532397",
+      "station_name": "الجرادية",
+      "exit_number": "3",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532398",
+      "station_name": "الجرادية",
+      "exit_number": "4",
+      "nearby_places_count": 2
+    },
+    {
+      "exit_osm_id": "12357532399",
+      "station_name": "مجمع المحاكم",
+      "exit_number": "1",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12357532400",
+      "station_name": "مجمع المحاكم",
+      "exit_number": "2",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12357545401",
+      "station_name": "الحلة",
+      "exit_number": "1",
+      "nearby_places_count": 8
+    },
+    {
+      "exit_osm_id": "12357545402",
+      "station_name": "الحلة",
+      "exit_number": "2",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12357545403",
+      "station_name": "الحلة",
+      "exit_number": "3",
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "12357545404",
+      "station_name": "المرقب",
+      "exit_number": "1",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12357545405",
+      "station_name": "المرقب",
+      "exit_number": "2",
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "12357545406",
+      "station_name": "المرقب",
+      "exit_number": "3",
+      "nearby_places_count": 5
+    },
+    {
+      "exit_osm_id": "12357545407",
+      "station_name": "الصالحية",
+      "exit_number": "1",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12357545408",
+      "station_name": "الصالحية",
+      "exit_number": "2",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12357545409",
+      "station_name": "الصالحية",
+      "exit_number": "3",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12357545410",
+      "station_name": "المدينة الصناعية الأولى",
+      "exit_number": "1",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12357545411",
+      "station_name": "سكة الحديد",
+      "exit_number": "1",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12357545412",
+      "station_name": "سكة الحديد",
+      "exit_number": "2",
+      "nearby_places_count": 4
+    },
+    {
+      "exit_osm_id": "12357545413",
+      "station_name": "الملز",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357545414",
+      "station_name": "حي جرير",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357545415",
+      "station_name": "حي جرير",
+      "exit_number": "2",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357545416",
+      "station_name": "حي جرير",
+      "exit_number": "3",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12357545417",
+      "station_name": "حي جرير",
+      "exit_number": "4",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12357545418",
+      "station_name": "جامع الراجحي",
+      "exit_number": "1",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12357545419",
+      "station_name": "جامع الراجحي",
+      "exit_number": "2",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12357545420",
+      "station_name": "جامع الراجحي",
+      "exit_number": "3",
+      "nearby_places_count": 11
+    },
+    {
+      "exit_osm_id": "12357545421",
+      "station_name": "طريق هارون الرشيد",
+      "exit_number": "1",
+      "nearby_places_count": 17
+    },
+    {
+      "exit_osm_id": "12357545422",
+      "station_name": "طريق هارون الرشيد",
+      "exit_number": "2",
+      "nearby_places_count": 17
+    },
+    {
+      "exit_osm_id": "12357545423",
+      "station_name": "شارع حسان بن ثابت",
+      "exit_number": "1",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357545424",
+      "station_name": "شارع حسان بن ثابت",
+      "exit_number": "2",
+      "nearby_places_count": 3
+    },
+    {
+      "exit_osm_id": "12357545425",
+      "station_name": "خشم العان",
+      "exit_number": "1",
+      "nearby_places_count": 1
+    },
+    {
+      "exit_osm_id": "12369254088",
+      "station_name": "العروبة",
+      "exit_number": "2",
+      "nearby_places_count": 44
+    },
+    {
+      "exit_osm_id": "12373116138",
+      "station_name": "النزهة",
+      "exit_number": "2",
+      "nearby_places_count": 10
+    },
+    {
+      "exit_osm_id": "12389972642",
+      "station_name": "جامعة الأميرة نورة 2",
+      "exit_number": "4",
+      "nearby_places_count": 0
+    },
+    {
+      "exit_osm_id": "12832195861",
+      "station_name": "قصر الحكم",
+      "exit_number": "3",
+      "nearby_places_count": 9
+    },
+    {
+      "exit_osm_id": "14041444244",
+      "station_name": "حي الملك فهد",
+      "exit_number": null,
+      "nearby_places_count": 14
+    },
+    {
+      "exit_osm_id": "14048976796",
+      "station_name": "الوزارات",
+      "exit_number": null,
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "14053364260",
+      "station_name": "الوزارات",
+      "exit_number": null,
+      "nearby_places_count": 6
+    },
+    {
+      "exit_osm_id": "14056142963",
+      "station_name": "الوزارات",
+      "exit_number": null,
+      "nearby_places_count": 7
+    },
+    {
+      "exit_osm_id": "14056271631",
+      "station_name": "وزارة الدفاع",
+      "exit_number": null,
+      "nearby_places_count": 11
+    }
+  ]
+}

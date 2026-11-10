@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-10-04T22:01:36.128129+00:00",
+  "routing_provider": "osrm",
+  "routing_profile": "foot",
+  "endpoint": "https://routing.openstreetmap.de/routed-foot/table/v1/foot",
+  "note": "Walking paths use OSM pedestrian network via public OSRM. Not walking-from-station-centroid.",
+  "total_exit_place_relationships": 3428,
+  "successfully_routed": 3428,
+  "failed": 0,
+  "no_walking_route": 0,
+  "average_walking_distance": 946.2,
+  "median_walking_distance": 952.5,
+  "average_walking_duration_minutes": 12.62,
+  "median_walking_duration_minutes": 12.7,
+  "routes_within_2_minutes": 91,
+  "routes_within_5_minutes": 388,
+  "routes_within_10_minutes": 1146,
+  "routes_over_10_minutes": 2282,
+  "sanity_walking_unreasonably_shorter_than_straight": 1,
+  "zero_or_negative_duration": 0,
+  "swapped_or_out_of_riyadh_coords": 0,
+  "p90_walking_distance": 1472.7,
+  "p90_walking_duration_minutes": 19.6,
+  "failed_errors": {},
+  "examples": [
+    {
+      "station": "جامعة الأميرة نورة 1",
+      "exit": "3",
+      "place": "بنك الرياض",
+      "straight_line_m": 359.8,
+      "walking_m": 799.0,
+      "walking_min": 10.7,
+      "status": "ok"
+    },
+    {
+      "station": "جامعة الأميرة نورة 1",
+      "exit": "3",
+      "place": "About KAAUH King Abdullah bin Abdulaziz University Hospital (KAAUH)",
+      "straight_line_m": 700.0,
+      "walking_m": 930.0,
+      "walking_min": 12.4,
+      "status": "ok"
+    },
+    {
+      "station": "المروج",
+      "exit": "2",
+      "place": "دلة",
+      "straight_line_m": 896.9,
+      "walking_m": 1796.2,
+      "walking_min": 23.9,
+      "status": "ok"
+    },
+    {
+      "station": "المروج",
+      "exit": "2",
+      "place": "Basateen AlQassim",
+      "straight_line_m": 978.5,
+      "walking_m": 1160.1,
+      "walking_min": 15.5,
+      "status": "ok"
+    },
+    {
+      "station": "المروج",
+      "exit": "2",
+      "place": "بنك دويتشة",
+      "straight_line_m": 313.7,
+      "walking_m": 435.5,
+      "walking_min": 5.8,
+      "status": "ok"
+    },
+    {
+      "station": "المروج",
+      "exit": "2",
+      "place": "(unnamed OSM place)",
+      "straight_line_m": 220.0,
+      "walking_m": 324.6,
+      "walking_min": 4.3,
+      "status": "ok"
+    },
+    {
+      "station": "المروج",
+      "exit": "2",
+      "place": "Al Othaim Supermarkt",
+      "straight_line_m": 944.1,
+      "walking_m": 1212.6,
+      "walking_min": 16.2,
+      "status": "ok"
+    },
+    {
+      "station": "المروج",
+      "exit": "2",
+      "place": "جافا تايم",
+      "straight_line_m": 895.3,
+      "walking_m": 1201.5,
+      "walking_min": 16.0,
+      "status": "ok"
+    },
+    {
+      "station": "مكتبة الملك فهد",
+      "exit": "1",
+      "place": "Kudu",
+      "straight_line_m": 44.5,
+      "walking_m": 5.6,
+      "walking_min": 0.1,
+      "status": "ok"
+    },
+    {
+      "station": "الضباب",
+      "exit": "2",
+      "place": "Abdul Rahman Hallab & Sons 1881",
+      "straight_line_m": 23.9,
+      "walking_m": 5.8,
+      "walking_min": 0.1,
+      "status": "ok"
+    },
+    {
+      "station": "مكتبة الملك فهد",
+      "exit": "1",
+      "place": "إيرث كافيه",
+      "straight_line_m": 33.5,
+      "walking_m": 17.4,
+      "walking_min": 0.2,
+      "status": "ok"
+    },
+    {
+      "station": "الأول",
+      "exit": "1",
+      "place": "البنك السعودي البريطاني",
+      "straight_line_m": 836.9,
+      "walking_m": 5081.9,
+      "walking_min": 67.8,
+      "status": "ok"
+    }
+  ]
+}
