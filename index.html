@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="دليل: انزل المحطة واتبع دليلك لوجهتك. المخارج والمشي والأماكن حول محطات مترو الرياض.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0E0E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="دليل">
+  <meta property="og:title" content="دليل — مترو الرياض">
+  <meta property="og:description" content="انزل المحطة، واتبع دليلك لوجهتك.">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>دليل — مترو الرياض</title>
+  <style>html, body { background: #0E0E0E; margin: 0; }</style>
+  <script>
+    // Google Analytics 4: put the site's measurement ID here (starts with G-).
+    // Empty = nothing is loaded or sent.
+    var DALIL_GA_ID = 'G-V0T8JVFJGW';
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    if (DALIL_GA_ID) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + DALIL_GA_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', DALIL_GA_ID, { anonymize_ip: true });
+    }
+    // Called from the app (lib/data/analytics/analytics_web.dart).
+    window.dalilTrack = function (name, paramsJson) {
+      if (!DALIL_GA_ID) return;
+      var p = {}; try { p = JSON.parse(paramsJson); } catch (e) {}
+      gtag('event', name, p);
+    };
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
