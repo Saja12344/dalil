@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/analytics/analytics.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../design/tokens.dart';
@@ -110,7 +111,10 @@ class _SearchScreenState extends State<SearchScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: DSpace.xs),
                         child: Pressable(
-                          onTap: () => Nav.station(context, s),
+                          onTap: () {
+                            Analytics.search(_q);
+                            Nav.station(context, s);
+                          },
                           semanticLabel: s.name(t.ar),
                           child: Container(
                             height: 64,
@@ -133,7 +137,10 @@ class _SearchScreenState extends State<SearchScreen> {
                     for (final a in places)
                       Padding(
                         padding: const EdgeInsets.only(bottom: DSpace.xs),
-                        child: PlaceRow(a, onTap: () => Nav.place(context, a.place.id)),
+                        child: PlaceRow(a, onTap: () {
+                          Analytics.search(_q);
+                          Nav.place(context, a.place.id);
+                        }),
                       ),
                   ],
                 ],

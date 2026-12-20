@@ -58,6 +58,14 @@ class T {
   String starsLabel(int n) => ar ? (n == 1 ? 'نجمة واحدة' : n == 2 ? 'نجمتان' : '$n نجوم') : (n == 1 ? '1 star' : '$n stars');
 
   String category(PlaceCategory c) => this('cat.${c.key}');
+
+  static const _monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  static const _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /// "Verified · 16 Sep 2026" — when the exit was last checked on site.
+  String verifiedOn(DateTime d) => ar
+      ? 'آخر تحقق ${d.day} ${_monthsAr[d.month - 1]} ${d.year}'
+      : 'Last checked ${d.day} ${_monthsEn[d.month - 1]} ${d.year}';
   String categoryPlural(PlaceCategory c) => this('cats.${c.key}');
 
   String savedTitle(SavedLocation l) => switch (l.kind) {
@@ -117,7 +125,7 @@ class T {
     'search.hint': 'وين رايح؟',
     'search.stations': 'محطات',
     'search.places': 'أماكن',
-    'search.empty': 'ما لقينا شي بهالاسم.',
+    'search.empty': 'ما لقينا شي بهالاسم. النسخة التجريبية تغطي المسار الأزرق والأحمر فقط.',
     'search.start': 'اكتب اسم مكان أو محطة',
     'home.nearest': 'أقرب محطة لك',
     'home.approximate': 'موقع تقريبي — فعّل الموقع لدقة أكثر',
@@ -161,6 +169,9 @@ class T {
     'station.exitsEmpty': 'مخارج هالمحطة ما توثّقت بعد.',
     'station.exitVerified': 'موثّق',
     'station.exitPending': 'غير موثّق',
+    'report.button': 'بلّغ عن خطأ',
+    'report.station': 'محطة',
+    'report.place': 'مكان',
     'station.hoursNote': 'أوقات التشغيل تتغيّر في الجمعة ورمضان والأعياد.',
     'place.station': 'المحطة',
     'place.walk': 'المشي',
@@ -204,9 +215,11 @@ class T {
     'account.privacy': 'الخصوصية',
     'account.sources': 'مصادر البيانات',
     'account.made': 'صُنع لمترو الرياض',
+    'privacy.bodyWeb':
+        'موقعك يُستخدم في متصفحك فقط لمعرفة أقرب محطة، وما يُرسل لأي خادم. الأماكن والمواقع اللي تحفظها تنحفظ في متصفحك. نجمع إحصائيات استخدام عامة عبر Google Analytics (الصفحات المفتوحة، المحطات والأماكن اللي تفتحها، وكلمات البحث) عشان نحسّن دليل، بدون اسمك أو موقعك.',
     'privacy.body':
         'دليل ما يرسل بياناتك لأي خادم. موقعك يُستخدم على جهازك فقط لمعرفة أقرب محطة، والأماكن والمواقع اللي تحفظها تنحفظ في جوالك وتنحذف إذا حذفت التطبيق.',
-    'sources.intro': 'بيانات المحطات والخطوط من البيانات المفتوحة للهيئة الملكية لمدينة الرياض. الأماكن من OpenStreetMap ومن اختيارات فريق دليل. أوقات المشي تقديرية.',
+    'sources.intro': 'بيانات المحطات والخطوط من البيانات المفتوحة للهيئة الملكية لمدينة الرياض. الأماكن من OpenStreetMap ومن اختيارات فريق دليل. أوقات المشي تقديرية. النسخة التجريبية تغطي المسار الأزرق والأحمر فقط، وإذا لقيت معلومة غلط استخدم «بلّغ عن خطأ».',
     'lang.ar': 'العربية',
     'lang.en': 'English',
     'cat.cafe': 'مقهى',
@@ -286,7 +299,7 @@ class T {
     'search.hint': 'Where to?',
     'search.stations': 'Stations',
     'search.places': 'Places',
-    'search.empty': 'Nothing found with that name.',
+    'search.empty': 'Nothing found with that name. This beta covers the Blue and Red lines only.',
     'search.start': 'Type a place or station',
     'home.nearest': 'Your nearest station',
     'home.approximate': 'Approximate location — turn on location for accuracy',
@@ -330,6 +343,9 @@ class T {
     'station.exitsEmpty': 'Exits for this station are not documented yet.',
     'station.exitVerified': 'Verified',
     'station.exitPending': 'Unverified',
+    'report.button': 'Report a mistake',
+    'report.station': 'Station',
+    'report.place': 'Place',
     'station.hoursNote': 'Operating hours change on Fridays, Ramadan and Eid.',
     'place.station': 'Station',
     'place.walk': 'Walk',
@@ -373,9 +389,11 @@ class T {
     'account.privacy': 'Privacy',
     'account.sources': 'Data sources',
     'account.made': 'Made for Riyadh Metro',
+    'privacy.bodyWeb':
+        'Your location is used in your browser only to find the nearest station and is never sent to a server. Places you save stay in your browser. We collect general usage statistics with Google Analytics (pages opened, stations and places viewed, search terms) to improve Dalil, without your name or location.',
     'privacy.body':
         'Dalil sends none of your data to a server. Your location is used on your phone only to find the nearest station, and the places you save stay on your phone and are removed if you delete the app.',
-    'sources.intro': 'Stations and lines come from the Royal Commission for Riyadh City open data. Places come from OpenStreetMap and Dalil editors. Walking times are estimates.',
+    'sources.intro': 'Stations and lines come from the Royal Commission for Riyadh City open data. Places come from OpenStreetMap and Dalil editors. Walking times are estimates. This beta covers the Blue and Red lines only; if something is wrong, use "Report a mistake".',
     'lang.ar': 'العربية',
     'lang.en': 'English',
     'cat.cafe': 'Café',

@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/models.dart';
 import '../data/ratings.dart';
+import '../data/report.dart';
 import '../data/store.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
@@ -108,6 +109,15 @@ class PlaceScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+                const SizedBox(height: DSpace.sm),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: GhostButton(
+                    label: t('report.button'),
+                    icon: Icons.flag_outlined,
+                    onTap: () => Report.send(ar: t.ar, kind: t('report.place'), id: p.id, name: p.name(t.ar)),
+                  ),
+                ),
               ],
             ),
           ),

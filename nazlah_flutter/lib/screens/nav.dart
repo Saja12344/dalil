@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/analytics/analytics.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import 'browse.dart';
@@ -39,10 +40,19 @@ abstract final class Nav {
   static Future<T?> _push<T>(BuildContext context, Widget page) =>
       Navigator.of(context, rootNavigator: true).push<T>(MaterialPageRoute(builder: (_) => page));
 
-  static void station(BuildContext context, Station s, {int tab = 0}) => _push(context, StationScreen(station: s, initialTab: tab));
-  static void place(BuildContext context, String placeId) => _push(context, PlaceScreen(placeId: placeId));
+  static void station(BuildContext context, Station s, {int tab = 0}) {
+    Analytics.station(s.id);
+    _push(context, StationScreen(station: s, initialTab: tab));
+  }
+
+  static void place(BuildContext context, String placeId) {
+    Analytics.place(placeId, AppScope.read(context).catalog.access(placeId)?.station.id ?? '');
+    _push(context, PlaceScreen(placeId: placeId));
+  }
+
   /// Trips start from where you are, so location must be on first.
   static Future<void> trip(BuildContext context, TripTarget target) async {
+    Analytics.planTrip(target.station.id);
     if (!await ensureLiveLocation(context)) return;
     if (context.mounted) await _push(context, TripScreen(target: target));
   }

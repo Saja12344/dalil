@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/models.dart';
+import '../data/report.dart';
 import '../data/store.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
@@ -78,6 +79,15 @@ class _StationScreenState extends State<StationScreen> {
                       1 => _Exits(station: s, catalog: state.catalog),
                       _ => _Nearby(station: s, catalog: state.catalog),
                     },
+                  ),
+                ),
+                const SizedBox(height: DSpace.lg),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: GhostButton(
+                    label: t('report.button'),
+                    icon: Icons.flag_outlined,
+                    onTap: () => Report.send(ar: t.ar, kind: t('report.station'), id: s.id, name: s.name(t.ar)),
                   ),
                 ),
               ],
@@ -175,7 +185,14 @@ class _Exits extends StatelessWidget {
                           children: [
                             Icon(e.verified ? Icons.verified_outlined : Icons.help_outline_rounded, size: 16, color: DColors.textMuted),
                             const SizedBox(width: DSpace.xxs),
-                            Text(t(e.verified ? 'station.exitVerified' : 'station.exitPending'), style: DType.caption.copyWith(color: DColors.textMuted)),
+                            Flexible(
+                              child: Text(
+                                e.verified && e.verifiedAt != null
+                                    ? '${t('station.exitVerified')} · ${t.verifiedOn(e.verifiedAt!)}'
+                                    : t(e.verified ? 'station.exitVerified' : 'station.exitPending'),
+                                style: DType.caption.copyWith(color: DColors.textMuted),
+                              ),
+                            ),
                           ],
                         ),
                       ],

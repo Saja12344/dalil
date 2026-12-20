@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -18,8 +19,9 @@ Future<void> main() async {
   ));
   final state = await AppState.open();
   runApp(DalilApp(state: state));
-  // Only ask for location after onboarding has explained why.
-  if (state.onboarded) await state.refreshLocation();
+  // Website: no app-style onboarding; the browser asks for location as usual.
+  // App: only ask after onboarding has explained why.
+  if (kIsWeb || state.onboarded) await state.refreshLocation();
   await state.ratings.init();
   WidgetSync.attach(state);
 }
@@ -44,7 +46,7 @@ class DalilApp extends StatelessWidget {
             textDirection: state.isAr ? TextDirection.rtl : TextDirection.ltr,
             child: child!,
           ),
-          home: state.onboarded ? const Shell() : const OnboardingScreen(),
+          home: kIsWeb || state.onboarded ? const Shell() : const OnboardingScreen(),
         ),
       ),
     );

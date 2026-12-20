@@ -22,7 +22,12 @@ var map, data, focusLine = null, ready = false, pending = null;
 
 try { maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js', true); } catch (e) {}
 
-function post(o){ try { Dalil.postMessage(JSON.stringify(o)); } catch (e) {} }
+/* App (WebView): the Dalil channel. Web (iframe): postMessage to the page. */
+function post(o){
+  var s = JSON.stringify(o);
+  if (window.Dalil && window.Dalil.postMessage) { try { Dalil.postMessage(s); } catch (e) {} return; }
+  if (window.parent !== window) { try { window.parent.postMessage(s, '*'); } catch (e) {} }
+}
 function zw(s){ return ['interpolate',['exponential',1.2],['zoom']].concat(s); }
 function nameField(ar){ return ar ? ['coalesce',['get','name:ar'],['get','name']] : ['coalesce',['get','name:en'],['get','name_en'],['get','name']]; }
 
@@ -107,6 +112,11 @@ window.dalil = {
   flyTo: function(lat,lng,zoom){ if(map) map.easeTo({center:[lng,lat],zoom:zoom||Math.max(map.getZoom(),14),duration:500}); },
   setUser: function(lat,lng){ data.user={lat:lat,lng:lng}; if(ready) map.getSource('user').setData(userFC()); }
 };
+window.addEventListener('message', function(e){
+  if (window.parent === window || e.source !== window.parent) return;
+  var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+  if (m && typeof m.fn === 'string' && typeof window.dalil[m.fn] === 'function') window.dalil[m.fn].apply(null, m.args || []);
+});
 post({t:'ready'});
 </script>
 </body>

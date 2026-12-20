@@ -140,13 +140,14 @@ ThemeData dalilTheme() {
       TargetPlatform.android: CupertinoPageTransitionsBuilder(),
       TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
     }),
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: DColors.night,
       foregroundColor: DColors.text,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
-      titleTextStyle: DType.headline,
+      // The style needs its own colour: foregroundColor doesn't reach it.
+      titleTextStyle: DType.headline.copyWith(color: DColors.text),
     ),
     dividerTheme: const DividerThemeData(color: DColors.hairline, thickness: 1, space: 1),
     snackBarTheme: const SnackBarThemeData(

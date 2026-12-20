@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'analytics/analytics.dart';
 import 'models.dart';
 import 'ratings.dart';
 
@@ -156,6 +158,7 @@ class AppState extends ChangeNotifier {
   }
 
   void updatePosition(GeoPoint p) {
+    if (locationState != LocationState.live) Analytics.location('granted');
     anchor = p;
     locationState = LocationState.live;
     notifyListeners();
@@ -163,6 +166,8 @@ class AppState extends ChangeNotifier {
 
   /// Sends the user where they can turn location on.
   Future<void> openLocationFix() async {
+    // Browsers have no settings page to open: ask again instead.
+    if (kIsWeb) return refreshLocation();
     switch (locationState) {
       case LocationState.off:
         await Geolocator.openLocationSettings();
@@ -174,6 +179,7 @@ class AppState extends ChangeNotifier {
   }
 
   void _setLocation(LocationState s) {
+    if (s != locationState) Analytics.location(s.name);
     locationState = s;
     notifyListeners();
   }

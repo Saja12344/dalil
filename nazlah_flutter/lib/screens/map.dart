@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../l10n.dart';
+import 'map_bridge/map_bridge.dart';
 import 'nav.dart';
 
 /// Opening the map to set home / work / a custom place.
@@ -28,7 +28,7 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
-  WebViewController? _web;
+  MapBridge? _web;
   bool _initialized = false;
   String? _focusLine;
   Station? _selected;
@@ -40,16 +40,13 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _web ??= WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(DColors.night)
-      ..addJavaScriptChannel('Dalil', onMessageReceived: _onMessage)
-      ..loadFlutterAsset('assets/map/map.html');
+    _web ??= MapBridge(onMessage: _onMessage);
   }
 
   @override
   void dispose() {
     _name.dispose();
+    _web?.dispose();
     super.dispose();
   }
 
@@ -63,9 +60,10 @@ class _MapScreenState extends State<MapScreen> {
     return s.anchor;
   }
 
-  void _onMessage(JavaScriptMessage m) {
+  void _onMessage(String message) {
+    if (!mounted) return;
     final s = AppScope.read(context);
-    final msg = json.decode(m.message) as Map<String, dynamic>;
+    final msg = json.decode(message) as Map<String, dynamic>;
     switch (msg['t']) {
       case 'ready':
         if (_initialized) return;
@@ -99,7 +97,7 @@ class _MapScreenState extends State<MapScreen> {
               },
           ],
         };
-        _web!.runJavaScript('dalil.init(${json.encode(payload)})');
+        _web!.call('init', [payload]);
       case 'station':
         final st = s.catalog.station(msg['id'] as String);
         if (st != null && !_picking) setState(() => _selected = st);
@@ -110,13 +108,14 @@ class _MapScreenState extends State<MapScreen> {
 
   void _focus(String? lineId) {
     setState(() => _focusLine = lineId);
-    _web?.runJavaScript('dalil.focusLine(${lineId == null ? 'null' : "'$lineId'"})');
+    _web?.call('focusLine', [lineId]);
   }
 
   Future<void> _locate(AppState s) async {
     await s.refreshLocation();
     if (!mounted) return;
-    _web?.runJavaScript('dalil.setUser(${s.anchor.lat},${s.anchor.lng}); dalil.flyTo(${s.anchor.lat},${s.anchor.lng},15)');
+    _web?.call('setUser', [s.anchor.lat, s.anchor.lng]);
+    _web?.call('flyTo', [s.anchor.lat, s.anchor.lng, 15]);
     if (!_picking) setState(() => _selected = s.nearestStation);
   }
 
@@ -124,7 +123,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final t = T.of(context);
-    final map = WebViewWidget(controller: _web!);
+    final map = _web!.view();
 
     if (_picking) return _pickScaffold(s, t, map);
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/models.dart';
@@ -76,9 +77,12 @@ class _Header extends StatelessWidget {
       height: DSize.touch,
       child: Row(
         children: [
-          const DalilMark(size: 30),
-          const SizedBox(width: DSpace.xs),
-          Text(t('brand'), style: DType.title.copyWith(color: DColors.text)),
+          // The website shows the brand in its top bar already.
+          if (!kIsWeb) ...[
+            const DalilMark(size: 30),
+            const SizedBox(width: DSpace.xs),
+            Text(t('brand'), style: DType.title.copyWith(color: DColors.text)),
+          ],
           const Spacer(),
           if (approximate)
             DChip(

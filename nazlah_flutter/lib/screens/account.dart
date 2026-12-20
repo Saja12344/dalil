@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/store.dart';
@@ -68,7 +69,7 @@ class AccountScreen extends StatelessWidget {
             _Row(
               icon: Icons.lock_outline_rounded,
               title: t('account.privacy'),
-              onTap: () => _openText(context, t('account.privacy'), [t('privacy.body')]),
+              onTap: () => _openText(context, t('account.privacy'), [t(kIsWeb ? 'privacy.bodyWeb' : 'privacy.body')]),
             ),
             _Row(
               icon: Icons.dataset_outlined,

@@ -33,6 +33,13 @@ abstract final class Walk {
   static int minutes(int meters) => math.max(1, (meters / metersPerMinute).round());
 }
 
+/// Beta scope: the app only shows these lines (and their stations, exits and
+/// places). Interchange stations keep only the in-scope lines. Add a line id
+/// here once its exits and places are verified.
+abstract final class LaunchScope {
+  static const lineIds = {'blue', 'red'};
+}
+
 class MetroLine {
   MetroLine({required this.id, required this.nameAr, required this.nameEn, required this.stationIds, required this.path});
   final String id;
@@ -86,6 +93,7 @@ class StationExit {
     required this.landmarkAr,
     required this.landmarkEn,
     required this.verified,
+    this.verifiedAt,
   });
   final String stationId;
   final String number;
@@ -94,6 +102,7 @@ class StationExit {
   final String landmarkAr;
   final String landmarkEn;
   final bool verified;
+  final DateTime? verifiedAt;
 
   String direction(bool ar) => ar ? directionAr : directionEn;
   String landmark(bool ar) => ar ? landmarkAr : landmarkEn;
@@ -106,6 +115,7 @@ class StationExit {
         landmarkAr: (j['nearbyLandmarkAr'] ?? '') as String,
         landmarkEn: (j['nearbyLandmarkEn'] ?? j['nearbyLandmarkAr'] ?? '') as String,
         verified: j['verificationStatus'] == 'verified',
+        verifiedAt: DateTime.tryParse('${j['verifiedAt'] ?? ''}'),
       );
 }
 
@@ -348,11 +358,32 @@ class Catalog {
     final metro = json.decode(await rootBundle.loadString('assets/data/metro_catalog.json')) as Map<String, dynamic>;
     final placesRaw = json.decode(await rootBundle.loadString('assets/data/places.json')) as Map<String, dynamic>;
     final attribution = (metro['attribution'] as Map<String, dynamic>? ?? const {}).values.map((v) => '$v').toList();
+
+    // Keep only in-scope lines; a station stays if it is on one of them.
+    final lines = [
+      for (final l in metro['lines'] as List)
+        if (LaunchScope.lineIds.contains((l as Map<String, dynamic>)['id'])) MetroLine.fromJson(l),
+    ];
+    final stations = <Station>[];
+    for (final raw in metro['stations'] as List) {
+      final j = Map<String, dynamic>.of(raw as Map<String, dynamic>);
+      final ids = [for (final id in j['lineIds'] as List) if (LaunchScope.lineIds.contains(id)) id];
+      if (ids.isEmpty) continue;
+      j['lineIds'] = ids;
+      stations.add(Station.fromJson(j));
+    }
+    final kept = {for (final s in stations) s.id};
     return Catalog._(
-      [for (final l in metro['lines'] as List) MetroLine.fromJson(l as Map<String, dynamic>)],
-      [for (final s in metro['stations'] as List) Station.fromJson(s as Map<String, dynamic>)],
-      [for (final e in metro['exits'] as List? ?? const []) StationExit.fromJson(e as Map<String, dynamic>)],
-      [for (final p in placesRaw['places'] as List) Place.fromJson(p as Map<String, dynamic>)],
+      lines,
+      stations,
+      [
+        for (final e in metro['exits'] as List? ?? const [])
+          if (kept.contains((e as Map<String, dynamic>)['stationId'])) StationExit.fromJson(e),
+      ],
+      [
+        for (final p in placesRaw['places'] as List)
+          if (kept.contains((p as Map<String, dynamic>)['stationId'])) Place.fromJson(p),
+      ],
       attribution,
     );
   }

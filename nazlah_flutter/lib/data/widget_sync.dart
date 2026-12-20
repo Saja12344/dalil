@@ -18,7 +18,7 @@ abstract final class WidgetSync {
   static String _lastSignature = '';
 
   static void attach(AppState state) {
-    if (defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
     state.addListener(() => push(state));
     push(state);
   }
